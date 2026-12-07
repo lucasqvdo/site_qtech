@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { projetos } from '../data/projetos';
 import './Home.css';
 
 function Home() {
@@ -69,7 +70,7 @@ function Home() {
                 <p>{slide.desc}</p>
                 <div className="hero-actions">
                   <Link to="/loja" className="btn-main">Explorar Catálogo</Link>
-                  <Link to="/quem-somos" className="btn-outline">Falar com um especialista</Link>
+                  <a href="https://wa.me/5511984489030" target="_blank" rel="noopener noreferrer" className="btn-outline">Falar com um especialista</a>
                 </div>
               </div>
 
@@ -120,6 +121,33 @@ function Home() {
               <h3>Controle de acesso e alarmes</h3>
               <p>Curadoria Intelbras, Hikvision e Control iD — o padrão ouro.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO DE PROJETOS REAIS */}
+      <section className="projetos" aria-labelledby="projetos-reais">
+        <div className="container">
+          <h2 id="projetos-reais">Projetos reais da QTECH</h2>
+          <p className="projetos-intro">
+            Trabalho em campo, com lugar, data e resultado. Veja o vídeo de cada projeto no Instagram.
+          </p>
+          <div className="projetos-grid">
+            {projetos.map((projeto) => (
+              <article className="projeto-card" key={projeto.id}>
+                <p className="projeto-data">{projeto.data} — {projeto.local}</p>
+                <h3>{projeto.titulo}</h3>
+                <p>{projeto.descricao}</p>
+                <div className="projeto-tags">
+                  {projeto.tags.map((tag) => (
+                    <span className="projeto-tag" key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <a href={projeto.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  Ver o projeto no Instagram
+                </a>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 // src/App.jsx
 import './App.css';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header';
@@ -13,10 +13,31 @@ import QuemSomos from './pages/QuemSomos';
 import Servicos from './pages/Servicos';
 import Loja from './pages/Loja';
 
+const CARRINHO_STORAGE_KEY = 'qtech-carrinho';
+
+function carregarCarrinhoSalvo() {
+  try {
+    const salvo = localStorage.getItem(CARRINHO_STORAGE_KEY);
+    if (!salvo) return [];
+    const parsed = JSON.parse(salvo);
+    return Array.isArray(parsed) ? parsed.filter((item) => item && item.id) : [];
+  } catch {
+    return [];
+  }
+}
+
 function App() {
-  const [carrinho, setCarrinho] = useState([]);
+  const [carrinho, setCarrinho] = useState(carregarCarrinhoSalvo);
   const [isCarrinhoAberto, setIsCarrinhoAberto] = useState(false);
   const [produtoSelecionado, setProdutoSelecionado] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CARRINHO_STORAGE_KEY, JSON.stringify(carrinho));
+    } catch {
+      // Sem espaço no navegador: o orçamento continua na tela, só não é salvo.
+    }
+  }, [carrinho]);
 
   const adicionarAoOrçamento = (produto) => {
     const qtdAdicionada = produto.qtd || 1;
