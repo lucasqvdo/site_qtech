@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { projetos } from '../data/projetos';
+import { avaliacoes, avaliacoesResumo } from '../data/avaliacoes';
 import './Home.css';
 
 function Home() {
@@ -152,6 +153,35 @@ function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO DE AVALIAÇÕES DE CLIENTES */}
+      <section className="avaliacoes" aria-labelledby="avaliacoes-clientes">
+        <div className="container">
+          <h2 id="avaliacoes-clientes">O que dizem nossos clientes</h2>
+          <p className="avaliacoes-intro">
+            Nota {avaliacoesResumo.notaMedia} no {avaliacoesResumo.fonte} — {avaliacoesResumo.total} avaliações, todas de 5 estrelas.
+          </p>
+          <div className="avaliacoes-grid">
+            {avaliacoes.map((avaliacao) => (
+              <article className="avaliacao-card" key={avaliacao.id}>
+                <p className="avaliacao-estrelas" aria-label={`${avaliacao.nota} de 5 estrelas`}>
+                  {'★'.repeat(avaliacao.nota)}
+                </p>
+                <p className="avaliacao-texto">“{avaliacao.texto}”</p>
+                {avaliacao.detalhe ? <p className="avaliacao-detalhe">{avaliacao.detalhe}</p> : null}
+                <p className="avaliacao-autor">
+                  {avaliacao.autor} — {avaliacao.data}
+                </p>
+              </article>
+            ))}
+          </div>
+          <p className="avaliacoes-fonte">
+            <a href={avaliacoesResumo.mapsUrl} target="_blank" rel="noopener noreferrer">
+              Ver todas as avaliações no Google
+            </a>
+          </p>
         </div>
       </section>
 
