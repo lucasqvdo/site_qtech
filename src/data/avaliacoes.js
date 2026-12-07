@@ -1,7 +1,10 @@
 // Avaliações reais de clientes da QTECH no Google Maps.
 // Verificadas em 07/12/2026: nota 5,0 com 5 avaliações, todas de 5 estrelas.
 // As datas são as relativas exibidas pelo Google ("há X meses"), porque
-// o Maps não mostra a data exata na página pública.
+// o Maps não mostra a data exata na página pública. As datas e a
+// quantidade total de avaliações ficam só aqui, como registro interno:
+// no site não aparecem nem as datas nem a quantidade, só a nota, o texto
+// e o nome de quem avaliou.
 // Novas avaliações não entram sozinhas aqui: quando chegar uma avaliação
 // nova no Google, é preciso adicioná-la manualmente neste arquivo.
 // Perfil no Google Maps:
