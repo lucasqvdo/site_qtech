@@ -161,7 +161,7 @@ function Home() {
         <div className="container">
           <h2 id="avaliacoes-clientes">O que dizem nossos clientes</h2>
           <p className="avaliacoes-intro">
-            Nota {avaliacoesResumo.notaMedia} no {avaliacoesResumo.fonte} — {avaliacoesResumo.total} avaliações, todas de 5 estrelas.
+            Nota {avaliacoesResumo.notaMedia} no {avaliacoesResumo.fonte}.
           </p>
           <div className="avaliacoes-grid">
             {avaliacoes.map((avaliacao) => (
@@ -171,9 +171,7 @@ function Home() {
                 </p>
                 <p className="avaliacao-texto">“{avaliacao.texto}”</p>
                 {avaliacao.detalhe ? <p className="avaliacao-detalhe">{avaliacao.detalhe}</p> : null}
-                <p className="avaliacao-autor">
-                  {avaliacao.autor} — {avaliacao.data}
-                </p>
+                <p className="avaliacao-autor">{avaliacao.autor}</p>
               </article>
             ))}
           </div>
