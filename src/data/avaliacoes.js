@@ -1,5 +1,5 @@
 // Avaliações reais de clientes da QTECH no Google Maps.
-// Verificadas em 07/12/2026: nota 5,0 com 5 avaliações, todas de 5 estrelas.
+// Verificadas em 09/12/2026: nota 5,0 com 6 avaliações, todas de 5 estrelas.
 // As datas são as relativas exibidas pelo Google ("há X meses"), porque
 // o Maps não mostra a data exata na página pública. As datas e a
 // quantidade total de avaliações ficam só aqui, como registro interno:
@@ -49,11 +49,20 @@ export const avaliacoes = [
     nota: 5,
     texto: 'Excelente trabalho',
   },
+  {
+    id: 'cecilia-marinho',
+    autor: 'Cecilia S. F. Marinho',
+    data: '2026-12-09',
+    nota: 5,
+    texto:
+      'Lucas e sua equipe (Carol) foram extremamente competentes. Resolveram a questão das câmeras de forma profissional, educada, gentil e com muita escuta e sensibilidade para descobrir a melhor forma de montar o meu sistema de segurança. Recomendo fortemente!',
+    detalhe: 'Preço: ótimo',
+  },
 ];
 
 export const avaliacoesResumo = {
   notaMedia: '5,0',
-  total: 5,
+  total: 6,
   fonte: 'Google Maps',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=QTECH&query_place_id=ChIJ25M5hoqrmkkRLUJ9nyGXPBY',
