@@ -1,5 +1,7 @@
 // src/components/CarrinhoModal.jsx
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 import './CarrinhoModal.css';
 
 function CarrinhoModal({ isOpen, carrinho, onClose, onRemover, onAlterarQtd, onFinalizar }) {
@@ -37,7 +39,14 @@ function CarrinhoModal({ isOpen, carrinho, onClose, onRemover, onAlterarQtd, onF
             <div className="carrinho-vazio">
               <span className="icon-vazio">🛒</span>
               <p>Seu orçamento ainda está vazio.</p>
-              <button className="btn-continuar" onClick={onClose}>Continuar Navegando</button>
+              <p className="carrinho-vazio-ajuda">Chame no WhatsApp ou escolha equipamentos no catálogo.</p>
+              <a
+                className="btn-whatsapp-vazio"
+                href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento de segurança eletrônica. Pode me ajudar?')}
+                target="_blank" rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick({ placement: 'quote_empty' })}
+              >Pedir orçamento no WhatsApp</a>
+              <Link className="btn-continuar" to="/loja" onClick={onClose}>Ver catálogo</Link>
             </div>
           ) : (
             <div className="carrinho-lista">

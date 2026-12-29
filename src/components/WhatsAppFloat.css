@@ -2,3 +2,11 @@
 .whatsapp-float:hover{background:#0b6532;color:#fff}
 @media(max-width:640px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px}.whatsapp-float-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+
+.whatsapp-float{transition:width .25s ease,padding .25s ease,border-radius .25s ease}
+@media(max-width:640px){
+  .whatsapp-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  /* Ao rolar, vira só ícone para não cobrir o texto dos cards */
+  .whatsapp-float.is-compact{width:52px;height:52px;min-height:52px;padding:0;justify-content:center;border-radius:50%}
+  .whatsapp-float.is-compact .whatsapp-float-text{display:none}
+}

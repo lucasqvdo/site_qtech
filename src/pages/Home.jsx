@@ -87,6 +87,9 @@ function Home() {
               Projeto, instalação, configuração e manutenção para casas, condomínios e empresas —
               com levantamento antes da compra e teste na entrega.
             </p>
+            <ul className="hero-publicos" aria-label="Quem atendemos">
+              <li>Casa</li><li>Condomínio</li><li>Empresa</li>
+            </ul>
             <div className="hero-actions">
               <a
                 href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento de segurança eletrônica. Pode me ajudar?')}

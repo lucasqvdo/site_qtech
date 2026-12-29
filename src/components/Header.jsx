@@ -1,6 +1,7 @@
 // src/components/Header.jsx
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 import './Header.css';
 
 function Header({ itensNoCarrinho = 0, onAbrirCarrinho }) {
@@ -42,6 +43,11 @@ function Header({ itensNoCarrinho = 0, onAbrirCarrinho }) {
             <Link to="/servicos" className="nav-link" onClick={fecharMenu}>Serviços</Link>
             <Link to="/loja" className="nav-link" onClick={fecharMenu}>Catálogo</Link>
             <Link to="/quem-somos" className="nav-link" onClick={fecharMenu}>Quem Somos</Link>
+            <a
+              href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento de segurança eletrônica. Pode me ajudar?')}
+              target="_blank" rel="noopener noreferrer"
+              className="nav-link nav-link-whatsapp" onClick={() => { fecharMenu(); trackWhatsAppClick({ placement: 'menu_mobile' }); }}
+            >WhatsApp</a>
           </nav>
         </div>
 
