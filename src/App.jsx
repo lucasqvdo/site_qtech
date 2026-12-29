@@ -12,6 +12,7 @@ import { whatsappUrl, trackEvent } from './lib/conversion';
 const Home = lazy(() => import('./pages/Home'));
 const QuemSomos = lazy(() => import('./pages/QuemSomos'));
 const Servicos = lazy(() => import('./pages/Servicos'));
+const ServicoSeo = lazy(() => import('./pages/ServicoSeo'));
 const Loja = lazy(() => import('./pages/Loja'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const CARRINHO_STORAGE_KEY = 'qtech-carrinho';
@@ -78,6 +79,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/servicos" element={<Servicos />} />
+              <Route path="/servicos/:slug" element={<ServicoSeo />} />
               <Route path="/quem-somos" element={<QuemSomos />} />
               <Route path="/loja" element={<Loja onAdicionar={adicionarAoOrcamento} onVerDetalhes={setProdutoSelecionado} onAbrirCarrinho={abrirCarrinho} />} />
               <Route path="*" element={<NotFound />} />

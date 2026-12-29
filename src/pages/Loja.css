@@ -189,3 +189,6 @@
 .alerta-carrinho{max-width:min(440px,calc(100vw - 32px))}
 .alerta-ver-orcamento{min-height:44px;border:0;border-radius:8px;padding:8px 12px;background:#fff;color:#264653;font-weight:800;cursor:pointer}
 @media(max-width:640px){.alerta-carrinho{left:16px;right:16px;top:16px;flex-wrap:wrap}}
+.catalogo-busca{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;color:#264653;font-weight:800}
+.catalogo-busca input{width:100%;min-height:48px;border:2px solid #d7e4e4;border-radius:10px;padding:10px 12px;font:inherit;color:#264653;background:#fff}
+.catalogo-busca input:focus{outline:3px solid rgba(42,157,143,.3);border-color:#2a9d8f}

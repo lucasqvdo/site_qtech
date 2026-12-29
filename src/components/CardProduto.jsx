@@ -1,4 +1,5 @@
 // src/components/CardProduto.jsx
+import { categoriaCatalogo } from '../lib/catalogo';
 import React, { useState } from 'react';
 
 function CardProduto({ produto, onAdicionar, onVerDetalhes }) {
@@ -21,7 +22,7 @@ function CardProduto({ produto, onAdicionar, onVerDetalhes }) {
 
       <div className="produto-info">
         <div className="produto-textos">
-          <span className="produto-categoria">{produto.categoria}</span>
+          <span className="produto-categoria">{categoriaCatalogo(produto.categoria)}</span>
           <h3>{produto.nome}</h3>
           <p className="produto-desc">{produto.descricao}</p>
         </div>
