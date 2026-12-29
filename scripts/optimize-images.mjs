@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -13,6 +13,15 @@ for (const n of [1, 2, 3]) {
       .webp({ quality: 72, effort: 5 })
       .toFile(path.join(out, `hero${n}-${width}.webp`));
   }
+}
+// A imagem-fonte de redes fica em base64 (assets-src/) porque o envio ao
+// repositório aceita apenas arquivos de texto; o build decodifica e otimiza.
+const redesWifi = Buffer.from(await readFile(path.join(root, 'assets-src/redes-wifi-bg.webp.b64'), 'utf8'), 'base64');
+for (const width of [768, 1280, 1536]) {
+  await sharp(redesWifi)
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 72, effort: 5 })
+    .toFile(path.join(out, `redes-wifi-${width}.webp`));
 }
 for (const width of [240, 512]) {
   await sharp(path.join(root, 'public/logo.png'))
