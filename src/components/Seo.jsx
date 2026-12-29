@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { trackEvent } from '../lib/conversion';
 
 const SITE_URL = 'https://www.qtechseguranca.com.br';
 
@@ -21,6 +22,7 @@ const pages = {
     description: 'Equipamentos para CFTV, segurança eletrônica, redes e controle de acesso selecionados para projetos residenciais e corporativos.'
   }
 };
+const notFoundPage = { title: 'Página não encontrada | QTECH', description: 'A página procurada não foi encontrada. Veja os serviços e o catálogo da QTECH.' };
 
 function upsertMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -35,7 +37,7 @@ export default function Seo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = pages[pathname] || pages['/'];
+    const page = pages[pathname] || notFoundPage;
     const canonicalUrl = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
 
     document.title = page.title;
@@ -53,6 +55,8 @@ export default function Seo() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
+    upsertMeta('meta[property="og:image"]', { property: 'og:image', content: `${SITE_URL}/optimized/logo-512.webp` });
+    trackEvent('page_view', { page_path: pathname, page_title: page.title, page_location: canonicalUrl });
   }, [pathname]);
 
   return null;

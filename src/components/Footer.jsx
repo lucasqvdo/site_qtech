@@ -2,6 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 
 function Footer() {
   // Função para rolar para o topo ao clicar em um link (opcional, mas recomendado)
@@ -40,7 +41,7 @@ function Footer() {
           <h4>Contato</h4>
           <ul className="footer-contact-list">
             <li>
-              <a href="https://wa.me/5511984489030" target="_blank" rel="noreferrer">
+              <a href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento. Pode me ajudar?')} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'footer' })}>
                 📞 (11) 98448-9030
               </a>
             </li>

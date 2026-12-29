@@ -1,6 +1,7 @@
 // src/pages/QuemSomos.jsx
 import React from 'react';
 import './QuemSomos.css';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 
 function QuemSomos() {
   return (
@@ -12,7 +13,7 @@ function QuemSomos() {
             <span className="subtitle">Nossa Essência</span>
             <h1>Segurança é uma <br/><span>Estratégia de Vida.</span></h1>
             <p className="lead">
-              Na QTech, não instalamos apenas câmeras. Projetamos <strong>tranquilidade.</strong> 
+              Na QTech, não instalamos apenas câmeras. Projetamos <strong>tranquilidade.</strong>
               Transformamos tecnologia em <strong>proteção</strong> invisível e constante.
               Projetamos infraestruturas de segurança e redes de alta disponibilidade que colocam o controle absoluto do seu patrimônio na palma da sua mão.
             </p>
@@ -24,15 +25,15 @@ function QuemSomos() {
       <section className="about-expertise">
         <div className="container grid-split">
           <div className="expertise-image-container">
-            
+
             <div className="visual-tech-box">
-              <img 
-                src="/lucas.jpeg" 
-                alt="Lucas Quevedo - Fundador QTECH" 
-                className="founder-photo" 
+              <img
+                src="/optimized/lucas-512.webp" width="512" height="512" loading="lazy" decoding="async"
+                alt="Lucas Quevedo - Fundador QTECH"
+                className="founder-photo"
               />
             </div>
-            
+
             {/* NOVO: Nome e Cargo abaixo da foto */}
             <div className="founder-caption">
               <strong>Lucas Quevedo</strong>
@@ -58,14 +59,14 @@ function QuemSomos() {
       <section className="about-values">
         <div className="container">
           <div className="values-stack">
-            
+
             {/* PASTA 01 - MISSÃO */}
             <div className="value-card sticky-card card-1">
               <div className="card-tab">01. Missão</div>
               <div className="card-content">
                 <h2>Tranquilidade e <span>proteção real.</span></h2>
                 <p>
-                  Proteger pessoas, empresas e patrimônios por meio de soluções tecnológicas e de segurança inteligentes, 
+                  Proteger pessoas, empresas e patrimônios por meio de soluções tecnológicas e de segurança inteligentes,
                   operando sempre com o mais alto padrão profissional para entregar proteção ao que é mais importante para os nossos clientes.
                 </p>
               </div>
@@ -77,7 +78,7 @@ function QuemSomos() {
               <div className="card-content">
                 <h2>Autoridade e <span>excelência técnica.</span></h2>
                 <p>
-                  Ser a marca especialista de referência em segurança eletrônica e tecnologia. Buscamos o reconhecimento absoluto 
+                  Ser a marca especialista de referência em segurança eletrônica e tecnologia. Buscamos o reconhecimento absoluto
                   pela execução impecável e atendimento profissional, consolidando nossa autoridade sem competir por preço.
                 </p>
               </div>

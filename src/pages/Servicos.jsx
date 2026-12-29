@@ -1,5 +1,6 @@
 import React from 'react';
 import './Servicos.css';
+import { whatsappUrl, trackWhatsAppClick, serviceWhatsAppMessage } from '../lib/conversion';
 
 const servicos = [
   { id: 'cftv', title: 'CFTV e câmeras de segurança', text: 'Projeto, instalação, configuração e manutenção de sistemas de monitoramento para residências, comércios, condomínios e empresas, com acesso remoto e infraestrutura adequada.' },
@@ -25,7 +26,7 @@ function Servicos() {
             <article id={servico.id} className="service-card" key={servico.id}>
               <h2>{servico.title}</h2>
               <p>{servico.text}</p>
-              <a href="https://wa.me/5511984489030" target="_blank" rel="noopener noreferrer">Solicitar análise técnica</a>
+              <a href={whatsappUrl(serviceWhatsAppMessage(servico.title.toLowerCase()))} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'services_card', service: servico.id })}>Solicitar análise técnica no WhatsApp</a>
             </article>
           ))}
         </div>

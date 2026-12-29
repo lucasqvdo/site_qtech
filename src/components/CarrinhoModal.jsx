@@ -1,11 +1,19 @@
 // src/components/CarrinhoModal.jsx
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import './CarrinhoModal.css';
 
 function CarrinhoModal({ isOpen, carrinho, onClose, onRemover, onAlterarQtd, onFinalizar }) {
-  if (!isOpen) {
-    return null;
-  }
+  const closeRef = useRef(null);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); };
+  }, [isOpen, onClose]);
+  if (!isOpen) return null;
 
   const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
 
@@ -18,10 +26,10 @@ function CarrinhoModal({ isOpen, carrinho, onClose, onRemover, onAlterarQtd, onF
       />
 
       {/* Gaveta Lateral */}
-      <aside className="carrinho-drawer open">
+      <aside className="carrinho-drawer open" role="dialog" aria-modal="true" aria-labelledby="carrinho-titulo">
         <div className="carrinho-header">
-          <h2>Meu Orçamento</h2>
-          <button className="btn-fechar-gaveta" onClick={onClose} title="Fechar">&times;</button>
+          <h2 id="carrinho-titulo">Meu Orçamento</h2>
+          <button ref={closeRef} className="btn-fechar-gaveta" onClick={onClose} aria-label="Fechar orçamento">&times;</button>
         </div>
 
         <div className="carrinho-corpo">
@@ -36,7 +44,7 @@ function CarrinhoModal({ isOpen, carrinho, onClose, onRemover, onAlterarQtd, onF
               {carrinho.map((item) => (
                 <div key={item.id} className="carrinho-item">
                   <div className="item-img-box">
-                    <img src={item.imagem} alt={item.nome} />
+                    <img src={item.imagem} alt={item.nome} loading="lazy" decoding="async" width="80" height="80" />
                   </div>
                   
                   <div className="item-info">
@@ -45,9 +53,9 @@ function CarrinhoModal({ isOpen, carrinho, onClose, onRemover, onAlterarQtd, onF
                     
                     <div className="item-controles">
                       <div className="mini-seletor-qtd">
-                        <button onClick={() => onAlterarQtd(item.id, -1)}>-</button>
+                        <button onClick={() => onAlterarQtd(item.id, -1)} aria-label={`Diminuir quantidade de ${item.nome}`}>-</button>
                         <span>{item.qtd}</span>
-                        <button onClick={() => onAlterarQtd(item.id, 1)}>+</button>
+                        <button onClick={() => onAlterarQtd(item.id, 1)} aria-label={`Aumentar quantidade de ${item.nome}`}>+</button>
                       </div>
                       
                       <button className="btn-remover-item" onClick={() => onRemover(item.id)}>

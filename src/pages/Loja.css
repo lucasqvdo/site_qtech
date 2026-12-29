@@ -11,7 +11,7 @@
 .loja-container-trabalho { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; padding-bottom: 100px; }
 
 /* SIDEBAR DE FILTROS */
-.loja-sidebar { background: white; padding: 30px 20px 30px 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); position: sticky; top: 30px; max-height: calc(100vh - 60px); overflow-y: auto; }
+.loja-sidebar { background: white; padding: 30px 20px 30px 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; }
 .loja-sidebar::-webkit-scrollbar { width: 6px; }
 .loja-sidebar::-webkit-scrollbar-track { background: transparent; }
 .loja-sidebar::-webkit-scrollbar-thumb { background-color: #d1d8e0; border-radius: 10px; }
@@ -184,3 +184,8 @@
     width: 0%;
   }
 }
+.btn-filtro-lat,.btn-view,.btn-detalhes,.btn-add{min-height:44px}
+.contador-qty button{width:44px;height:44px}
+.alerta-carrinho{max-width:min(440px,calc(100vw - 32px))}
+.alerta-ver-orcamento{min-height:44px;border:0;border-radius:8px;padding:8px 12px;background:#fff;color:#264653;font-weight:800;cursor:pointer}
+@media(max-width:640px){.alerta-carrinho{left:16px;right:16px;top:16px;flex-wrap:wrap}}
