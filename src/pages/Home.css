@@ -480,6 +480,98 @@
   text-decoration: underline;
 }
 
+/* QTÉCNICO — faixa institucional discreta (empresas e técnicos) */
+.qtecnico {
+  padding: 50px 0 0;
+
+  background: #ffffff;
+}
+
+.qtecnico-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 40px;
+
+  background: #f8fbfb;
+
+  border: 1px solid rgba(38, 70, 83, 0.14);
+  border-radius: 16px;
+}
+
+.qtecnico-tag {
+  margin-bottom: 8px;
+
+  color: var(--primary-hover);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.qtecnico-texto h2 {
+  margin-bottom: 10px;
+
+  color: #264653;
+
+  font-size: 1.6rem;
+}
+
+.qtecnico-texto p:last-child {
+  max-width: 640px;
+
+  color: #666666;
+  line-height: 1.6;
+}
+
+.qtecnico-link {
+  flex-shrink: 0;
+
+  padding: 14px 24px;
+
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+
+  color: var(--primary);
+
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.qtecnico-link:hover {
+  background: var(--primary);
+
+  color: #ffffff;
+}
+
+.qtecnico-link:focus-visible {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .qtecnico-box {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 28px 24px;
+  }
+
+  .qtecnico-link {
+    white-space: normal;
+  }
+}
+
 /* CTA */
 .home-cta {
   padding: 40px 0 80px;

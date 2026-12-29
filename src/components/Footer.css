@@ -97,6 +97,26 @@
   opacity: 0.6;
 }
 
+.footer-qtecnico {
+  margin-top: 10px;
+}
+
+.footer-qtecnico a {
+  color: #7fd1c4;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-qtecnico a:hover {
+  color: #ffffff;
+}
+
+.footer-qtecnico a:focus-visible {
+  outline: 2px solid #7fd1c4;
+  outline-offset: 3px;
+}
+
 /* RESPONSIVIDADE */
 @media (max-width: 768px) {
   .footer-container {

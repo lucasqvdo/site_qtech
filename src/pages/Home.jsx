@@ -183,6 +183,32 @@ function Home() {
         </div>
       </section>
 
+      {/* SEÇÃO INSTITUCIONAL — QTÉCNICO (empresas e técnicos) */}
+      <section className="qtecnico" aria-labelledby="qtecnico-titulo">
+        <div className="container">
+          <div className="qtecnico-box">
+            <div className="qtecnico-texto">
+              <p className="qtecnico-tag">Para empresas e técnicos</p>
+              <h2 id="qtecnico-titulo">Conheça o QTécnico</h2>
+              <p>
+                O QTécnico é a plataforma da QTech para gestão de ordens de
+                serviço e equipes técnicas em campo. Para contratar instalação
+                ou manutenção de segurança eletrônica, continue falando com a
+                QTech pelo WhatsApp.
+              </p>
+            </div>
+            <a
+              href="https://qtecnico.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="qtecnico-link"
+            >
+              Acessar qtecnico.com.br <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* SEÇÃO CTA FINAL */}
       <section className="home-cta">
         <div className="container">
