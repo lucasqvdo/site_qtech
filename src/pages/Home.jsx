@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Home.css';
 import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
@@ -59,6 +59,11 @@ const perguntas = [
 ];
 
 function Home() {
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 900));
+    const id = idle(() => import('../components/HomeSections'), { timeout: 2000 });
+    return () => { if (window.cancelIdleCallback) window.cancelIdleCallback(id); };
+  }, []);
   return (
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-titulo">
@@ -71,7 +76,8 @@ function Home() {
           width="1536"
           height="1024"
           fetchPriority="high"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
         />
         <div className="container home-hero-grid">
           <div className="hero-text">
@@ -102,13 +108,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="Resumo de confiança">
-        <div className="container proof-strip-grid">
-          <p><strong>Nota 5,0 no Google</strong><span>Avaliações de clientes no perfil da QTech.</span></p>
-          <p><strong>Projetos reais</strong><span>Escopo e resultado mostrados nesta página.</span></p>
-          <p><strong>Marcas trabalhadas</strong><span>Intelbras, Hikvision, Control iD e TWG.</span></p>
-        </div>
-      </section>
 
       <section className="audience" aria-labelledby="para-quem">
         <div className="container">
@@ -158,7 +157,7 @@ function Home() {
         </div>
       </section>
 
-      <Suspense fallback={null}><HomeSections /></Suspense>
+      <Suspense fallback={<div className="home-sections-skeleton" role="status" aria-label="Carregando projetos e avaliações"></div>}><HomeSections /></Suspense>
 
       <section className="home-faq" aria-labelledby="perguntas-frequentes">
         <div className="container home-faq-grid">

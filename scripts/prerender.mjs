@@ -58,6 +58,12 @@ function staticContent(route, page) {
   if (route === '/') {
     return `<main><p>São Paulo capital e ABC</p><h1>Câmeras, acesso facial e redes em São Paulo</h1><p>Projeto, instalação, configuração e manutenção para casas, condomínios e empresas, com levantamento antes da compra e teste na entrega.</p><p><a href="https://wa.me/5511984489030">Pedir orçamento no WhatsApp</a> · <a href="/servicos">Ver serviços</a></p><h2>Prova antes do catálogo</h2><p>Nota 5,0 no Google. Projetos reais, com lugar e resultado. Marcas trabalhadas: Intelbras, Hikvision, Control iD e TWG.</p><h2>Segurança para casa, condomínio ou empresa</h2><p>Para sua casa: câmeras, fechadura eletrônica e Wi-Fi. Para seu condomínio: acesso facial, câmeras e rede. Para sua empresa: CFTV, acesso por área e rede profissional.</p><nav aria-label="Serviços em São Paulo"><ul>${serviceLinks}</ul></nav><h2>Como funciona</h2><ol><li>Contato</li><li>Levantamento</li><li>Proposta</li><li>Instalação</li><li>Teste e entrega</li></ol><h2>Projetos reais e avaliações</h2><p>Veja escopo, lugar, resultado e avaliações de clientes antes de escolher equipamentos.</p><h2>Perguntas frequentes</h2><h3>O que preciso enviar para pedir orçamento?</h3><p>Cidade ou bairro, tipo de imóvel, objetivo e fotos ou vídeo dos locais.</p><h3>Vocês instalam equipamento que eu já comprei?</h3><p>Sim, após conferir compatibilidade, estado dos equipamentos e infraestrutura.</p><h2>Catálogo de equipamentos</h2><p>Depois de entender o projeto, busque por nome, modelo, marca ou categoria em <a href="/loja">nosso catálogo</a>.</p></main>`;
   }
+  if (route === '/quem-somos') {
+    return `<main><h1>Quem somos</h1><p>A QTech é conduzida por Lucas Quevedo, fundador e responsável técnico, com foco em São Paulo capital e atendimento também no ABC paulista.</p><h2>Dados da QTech</h2><p>Av. Fábio Eduardo Ramos Esquivel, 2900 - Canhema, Diadema/SP, CEP 09941-202.</p><p>Atendimento de segunda a sexta, das 9h às 17h. WhatsApp (11) 98448-9030.</p><p><a href="https://wa.me/5511984489030">Pedir orçamento no WhatsApp</a> · <a href="/servicos">Ver serviços</a></p></main>`;
+  }
+  if (route === '/servicos') {
+    return `<main><h1>Serviços de segurança eletrônica em São Paulo</h1><p>Escolha pelo que você precisa resolver: ver o imóvel, controlar quem entra, estabilizar a rede, entrar sem chave ou recuperar um sistema parado.</p><nav aria-label="Serviços"><ul>${serviceLinks}</ul></nav><p><a href="https://wa.me/5511984489030">Pedir orçamento no WhatsApp</a></p></main>`;
+  }
   return `<main><h1>${escapeHtml(headings[route] || page.titulo)}</h1><p>${escapeHtml(page.descricao)}</p><nav aria-label="Serviços"><ul>${serviceLinks}</ul></nav><p><a href="/loja">Catálogo de equipamentos</a> · <a href="https://wa.me/5511984489030">WhatsApp (11) 98448-9030</a></p></main>`;
 }
 
@@ -76,6 +82,7 @@ function render(route, page) {
   html = replaceMeta(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${escapeAttr(page.titulo)}" />`);
   html = replaceMeta(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${escapeAttr(page.descricao)}" />`);
   html = replaceMeta(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${image}" />`);
+  if (route !== '/') html = html.replace(/<link rel="preload" as="image"[^>]*>\n/, '');
   const schema = schemaFor(route, page);
   if (schema) html = html.replace('</head>', `    ${schema}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${staticContent(route, page)}</div>`);

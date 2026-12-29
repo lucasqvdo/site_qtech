@@ -29,6 +29,19 @@ function Servicos() {
           ))}
         </div>
       </section>
+      <section className="services-guide" aria-labelledby="por-onde-comecar">
+        <div className="container">
+          <h2 id="por-onde-comecar">Não sabe por onde começar?</h2>
+          <p>Escolha pelo problema que você quer resolver. Se nenhum encaixar, conte o caso no WhatsApp.</p>
+          <ul className="services-guide-list">
+            <li><Link to="/servicos/instalacao-cameras-cftv-sao-paulo"><strong>Quero ver o imóvel pelo celular</strong><span>Câmeras nos pontos certos, com gravação e acesso remoto.</span></Link></li>
+            <li><Link to="/servicos/controle-acesso-facial-sao-paulo"><strong>Quero controlar quem entra</strong><span>Facial, biometria ou cartão para portaria, condomínio e empresa.</span></Link></li>
+            <li><Link to="/servicos/redes-wifi-profissional-sao-paulo"><strong>A internet não chega onde precisa</strong><span>Rede cabeada e Wi-Fi dimensionados para o uso real.</span></Link></li>
+            <li><Link to="/servicos/fechaduras-eletronicas-sao-paulo"><strong>Quero entrar sem chave</strong><span>Fechadura compatível com a sua porta e com o seu uso.</span></Link></li>
+            <li><Link to="/servicos/manutencao-cftv-seguranca-eletronica-sao-paulo"><strong>Meu sistema parou ou está falhando</strong><span>Diagnóstico antes de trocar equipamento.</span></Link></li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

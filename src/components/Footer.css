@@ -132,3 +132,4 @@
   .footer-logo, .footer-tagline { margin: 0 auto 15px; }
   .footer-nav a:hover { transform: none; }
 }
+.footer-contact-list a{color:#f1f1f1;font-weight:700}.footer-contact-list a:hover{color:#2a9d8f}
