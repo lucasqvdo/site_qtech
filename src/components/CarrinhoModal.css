@@ -97,3 +97,6 @@
 @media (max-width: 480px) {
   .carrinho-drawer { width: 100%; }
 }
+.btn-fechar-gaveta{min-width:48px;min-height:48px}
+.mini-seletor-qtd button{width:44px;height:44px}
+.btn-remover-item,.btn-continuar{min-height:44px}

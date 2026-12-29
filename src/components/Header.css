@@ -228,3 +228,6 @@
     background-color: #f9f9f9;
   }
 }
+
+.hamburger{min-width:48px;min-height:48px}
+.btn-header-orcamento{min-height:48px;background:#1f7a6d}

@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { projetos } from '../data/projetos';
-import { avaliacoes, avaliacoesResumo } from '../data/avaliacoes';
+const HomeSections = lazy(() => import('../components/HomeSections'));
 import './Home.css';
+import { whatsappUrl, trackWhatsAppClick, serviceWhatsAppMessage } from '../lib/conversion';
 
 function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   const slides = [
     {
@@ -15,7 +16,7 @@ function Home() {
       subtitle: "a vida acontece em paz.",
       desc: "Cuidamos da tecnologia invisível que protege o seu mundo. Vá viajar, trabalhe ou descanse com a certeza de que seu patrimônio está blindado por especialistas.",
       type: "hero",
-      image: "/hero1-bg.png" 
+      image: 1
     },
     {
       id: 1,
@@ -24,7 +25,7 @@ function Home() {
       subtitle: "na palma da sua mão.",
       desc: "Conectividade de alta performance e câmeras de alta fidelidade instaladas por especialistas. Acesse suas imagens em tempo real, de qualquer lugar do mundo, com transmissão fluida.",
       type: "service",
-      image: "/hero2-bg.png" 
+      image: 2
     },
     {
       id: 2,
@@ -33,31 +34,35 @@ function Home() {
       subtitle: " A paz de quem fica.",
       desc: "Proteja os acessos da sua empresa ou condomínio com o que há de mais seguro. Tecnologia biométrica e facial de alta precisão para garantir que apenas pessoas autorizadas passem.",
       type: "service",
-      image: "/hero3-bg.png"
+      image: 3
     }
   ];
 
   // Lógica de Troca Automática com Reset no Clique
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 8000);
-
-    // Limpa o timer anterior sempre que o activeSlide muda (via clique ou auto)
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = setInterval(() => setActiveSlide((prev) => (prev + 1) % slides.length), 8000);
     return () => clearInterval(timer);
-  }, [activeSlide, slides.length]);
+  }, [activeSlide, paused, slides.length]);
 
   return (
-    <main className="home-page">
-      <section className="hero-refined">
+    <div className="home-page">
+      <section className="hero-refined" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
         {slides.map((slide, index) => (
-          <div 
-            key={slide.id} 
-            className={`slide-container ${activeSlide === index ? 'active' : ''}`}
-            style={{ 
-              backgroundImage: `linear-gradient(to right, rgba(10, 25, 30, 0.9) 10%, rgba(10, 25, 30, 0.4) 100%), url(${slide.image})` 
-            }}
-          >
+          <div key={slide.id} className={`slide-container ${activeSlide === index ? 'active' : ''}`} aria-hidden={activeSlide !== index}>
+            {activeSlide === index && (
+              <img
+                className="hero-bg-img"
+                src={`/optimized/hero${slide.image}-1280.webp`}
+                srcSet={`/optimized/hero${slide.image}-768.webp 768w, /optimized/hero${slide.image}-1280.webp 1280w, /optimized/hero${slide.image}-1536.webp 1536w`}
+                sizes="100vw"
+                alt=""
+                width="1536"
+                height="1024"
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+            )}
             <div className="container hero-grid">
               <div className="hero-text">
                 <div className="status-badge">
@@ -70,8 +75,8 @@ function Home() {
                 )}
                 <p>{slide.desc}</p>
                 <div className="hero-actions">
-                  <Link to="/loja" className="btn-main">Explorar Catálogo</Link>
-                  <a href="https://wa.me/5511984489030" target="_blank" rel="noopener noreferrer" className="btn-outline">Falar com um especialista</a>
+                  <a href={whatsappUrl(serviceWhatsAppMessage(slide.tag.toLowerCase()))} target="_blank" rel="noopener noreferrer" className="btn-main btn-whatsapp-primary" onClick={() => trackWhatsAppClick({ placement: 'hero', service: slide.tag })}>Pedir orçamento no WhatsApp</a>
+                  <Link to="/loja" className="btn-outline">Explorar Catálogo</Link>
                 </div>
               </div>
 
@@ -92,16 +97,18 @@ function Home() {
             </div>
           </div>
         ))}
-        
+
         <div className="slide-indicators">
           {slides.map((_, i) => (
-            <button 
-              key={i} 
+            <button
+              key={i}
               className={`indicator ${activeSlide === i ? 'active' : ''}`}
               onClick={() => setActiveSlide(i)}
               aria-label={`Ir para o slide ${i + 1}`}
-            ></button>
+              aria-current={activeSlide === i}
+            ><span aria-hidden="true"></span></button>
           ))}
+          <button type="button" className="hero-pause" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? 'Retomar slides' : 'Pausar slides'}</button>
         </div>
       </section>
 
@@ -126,62 +133,7 @@ function Home() {
         </div>
       </section>
 
-      {/* SEÇÃO DE PROJETOS REAIS */}
-      <section className="projetos" aria-labelledby="projetos-reais">
-        <div className="container">
-          <h2 id="projetos-reais">Projetos reais da QTECH</h2>
-          <p className="projetos-intro">
-            Trabalho em campo, com lugar, data e resultado. Veja o vídeo de cada projeto no Instagram.
-          </p>
-          <div className="projetos-grid">
-            {projetos.map((projeto) => (
-              <article className="projeto-card" key={projeto.id}>
-                <a href={projeto.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver o vídeo do projeto ${projeto.titulo} no Instagram`}>
-                  <img className="projeto-imagem" src={projeto.imagem} alt={`Projeto ${projeto.titulo} em ${projeto.local}`} loading="lazy" />
-                </a>
-                <p className="projeto-data">{projeto.data} — {projeto.local}</p>
-                <h3>{projeto.titulo}</h3>
-                <p>{projeto.descricao}</p>
-                <div className="projeto-tags">
-                  {projeto.tags.map((tag) => (
-                    <span className="projeto-tag" key={tag}>{tag}</span>
-                  ))}
-                </div>
-                <a href={projeto.instagramUrl} target="_blank" rel="noopener noreferrer">
-                  Ver o projeto no Instagram
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO DE AVALIAÇÕES DE CLIENTES */}
-      <section className="avaliacoes" aria-labelledby="avaliacoes-clientes">
-        <div className="container">
-          <h2 id="avaliacoes-clientes">O que dizem nossos clientes</h2>
-          <p className="avaliacoes-intro">
-            Nota {avaliacoesResumo.notaMedia} no {avaliacoesResumo.fonte}.
-          </p>
-          <div className="avaliacoes-grid">
-            {avaliacoes.map((avaliacao) => (
-              <article className="avaliacao-card" key={avaliacao.id}>
-                <p className="avaliacao-estrelas" aria-label={`${avaliacao.nota} de 5 estrelas`}>
-                  {'★'.repeat(avaliacao.nota)}
-                </p>
-                <p className="avaliacao-texto">“{avaliacao.texto}”</p>
-                {avaliacao.detalhe ? <p className="avaliacao-detalhe">{avaliacao.detalhe}</p> : null}
-                <p className="avaliacao-autor">{avaliacao.autor}</p>
-              </article>
-            ))}
-          </div>
-          <p className="avaliacoes-fonte">
-            <a href={avaliacoesResumo.mapsUrl} target="_blank" rel="noopener noreferrer">
-              Ver todas as avaliações no Google
-            </a>
-          </p>
-        </div>
-      </section>
+      <Suspense fallback={null}><HomeSections /></Suspense>
 
       {/* SEÇÃO INSTITUCIONAL — QTÉCNICO (empresas e técnicos) */}
       <section className="qtecnico" aria-labelledby="qtecnico-titulo">
@@ -215,13 +167,13 @@ function Home() {
           <div className="cta-box">
             <h2>Pronto para assumir o controle?</h2>
             <p>Solicite uma análise técnica especializada.</p>
-            <a href="https://wa.me/5511984489030" target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              Falar com Especialista agora
+            <a href={whatsappUrl('Olá, vim pelo site da QTech e quero uma análise técnica especializada. Pode me ajudar?')} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick({ placement: 'home_final_cta' })}>
+              Pedir orçamento no WhatsApp
             </a>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

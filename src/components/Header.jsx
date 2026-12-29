@@ -23,7 +23,7 @@ function Header({ itensNoCarrinho = 0, onAbrirCarrinho }) {
         <button 
           className={`hamburger ${menuAberto ? 'ativo' : ''}`} 
           onClick={toggleMenu}
-          aria-label="Abrir menu"
+          aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuAberto} aria-controls="navegacao-principal"
         >
           <span className="linha"></span>
           <span className="linha"></span>
@@ -31,12 +31,12 @@ function Header({ itensNoCarrinho = 0, onAbrirCarrinho }) {
         </button>
 
         {/* 2. LOGO DA QTECH (Centralizada no mobile pelo CSS) */}
-        <a href="/" className="header-logo-link" onClick={fecharMenu}>
-          <img src="/logo.png" alt="QTECH" className="header-logo-img" />
-        </a>
+        <Link to="/" className="header-logo-link" onClick={fecharMenu} aria-label="QTech - início">
+          <img src="/optimized/logo-240.webp" alt="QTECH" className="header-logo-img" width="240" height="231" decoding="async" />
+        </Link>
 
         {/* 3. NAVEGAÇÃO DE LINKS (Geralmente oculta no mobile dentro da gaveta) */}
-        <div className={`nav-wrapper ${menuAberto ? 'aberto' : ''}`}>
+        <div id="navegacao-principal" className={`nav-wrapper ${menuAberto ? 'aberto' : ''}`}>
           <nav className="header-nav">
             <Link to="/" className="nav-link" onClick={fecharMenu}>Home</Link>
             <Link to="/servicos" className="nav-link" onClick={fecharMenu}>Serviços</Link>
@@ -47,7 +47,7 @@ function Header({ itensNoCarrinho = 0, onAbrirCarrinho }) {
 
         {/* 4. AÇÕES DA DIREITA (Carrinho/Orçamento sempre à direita) */}
         <div className="header-right-actions">
-          <button className="btn-header-orcamento" onClick={onAbrirCarrinho}>
+          <button className="btn-header-orcamento" onClick={onAbrirCarrinho} aria-label={`Abrir meu orçamento${itensNoCarrinho ? `, ${itensNoCarrinho} itens` : ''}`}>
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
               width="22" height="22" 

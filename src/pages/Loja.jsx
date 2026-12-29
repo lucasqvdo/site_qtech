@@ -3,8 +3,9 @@ import React, { useState } from 'react';
 import CardProduto from '../components/CardProduto';
 import { tabelaProdutos } from '../data/produtos';
 import './Loja.css';
+import { trackEvent } from '../lib/conversion';
 
-function Loja({ onAdicionar, onVerDetalhes }) {
+function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
   const [categoriaAtiva, setCategoriaAtiva] = useState('Todos');
   const [marcaAtiva, setMarcaAtiva] = useState('Todas');
   const [viewMode, setViewMode] = useState('grid'); 
@@ -41,9 +42,9 @@ function Loja({ onAdicionar, onVerDetalhes }) {
     <div className="loja-layout">
       {/* Alerta Visual (Toast) */}
       {notificacao.visivel && (
-        <div className="alerta-carrinho">
+        <div className="alerta-carrinho" role="status" aria-live="polite">
           <span className="alerta-icone">🛒</span>
-          <p>{notificacao.texto}</p>
+          <p>{notificacao.texto}</p><button type="button" className="alerta-ver-orcamento" onClick={onAbrirCarrinho}>Ver orçamento</button>
         </div>
       )}
 
@@ -61,7 +62,7 @@ function Loja({ onAdicionar, onVerDetalhes }) {
         <aside className="loja-sidebar">
           <div className="filtros-header">
             <h3>Filtros</h3>
-            <button className="btn-limpar-texto" onClick={() => { setCategoriaAtiva('Todos'); setMarcaAtiva('Todas'); }}>
+            <button className="btn-limpar-texto" onClick={() => { setCategoriaAtiva('Todos'); setMarcaAtiva('Todas'); trackEvent('catalog_filter', { filter_type: 'clear', filter_value: 'all' }); }}>
               Limpar
             </button>
           </div>
@@ -72,7 +73,7 @@ function Loja({ onAdicionar, onVerDetalhes }) {
                 <span className="filtro-label">Marcas</span>
                 <div className="filtros-vertical">
                   {marcas.map(marca => (
-                    <button key={marca} className={`btn-filtro-lat ${marcaAtiva === marca ? 'active' : ''}`} onClick={() => setMarcaAtiva(marca)}>
+                    <button key={marca} className={`btn-filtro-lat ${marcaAtiva === marca ? 'active' : ''}`} aria-pressed={marcaAtiva === marca} onClick={() => { setMarcaAtiva(marca); trackEvent('catalog_filter', { filter_type: 'brand', filter_value: marca }); }}>
                       {marca}
                     </button>
                   ))}
@@ -84,7 +85,7 @@ function Loja({ onAdicionar, onVerDetalhes }) {
               <span className="filtro-label">Categorias</span>
               <div className="filtros-vertical">
                 {categorias.map(cat => (
-                  <button key={cat} className={`btn-filtro-lat ${categoriaAtiva === cat ? 'active' : ''}`} onClick={() => setCategoriaAtiva(cat)}>
+                  <button key={cat} className={`btn-filtro-lat ${categoriaAtiva === cat ? 'active' : ''}`} aria-pressed={categoriaAtiva === cat} onClick={() => { setCategoriaAtiva(cat); trackEvent('catalog_filter', { filter_type: 'category', filter_value: cat }); }}>
                     {cat}
                   </button>
                 ))}
@@ -93,14 +94,14 @@ function Loja({ onAdicionar, onVerDetalhes }) {
           </div>
         </aside>
 
-        <main className="loja-main-content">
+        <section className="loja-main-content" aria-label="Produtos do catálogo">
           <div className="loja-topbar">
             <span className="resultado-contador">
               Exibindo <strong>{produtosFiltrados.length}</strong> equipamento{produtosFiltrados.length !== 1 ? 's' : ''}
             </span>
             <div className="view-options">
-              <button className={`btn-view ${viewMode === 'grid' ? 'active' : ''}`} onClick={() => setViewMode('grid')}>⣿ Grade</button>
-              <button className={`btn-view ${viewMode === 'list' ? 'active' : ''}`} onClick={() => setViewMode('list')}>☰ Lista</button>
+              <button className={`btn-view ${viewMode === 'grid' ? 'active' : ''}`} aria-pressed={viewMode === 'grid'} onClick={() => setViewMode('grid')}>⣿ Grade</button>
+              <button className={`btn-view ${viewMode === 'list' ? 'active' : ''}`} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')}>☰ Lista</button>
             </div>
           </div>
 
@@ -119,11 +120,11 @@ function Loja({ onAdicionar, onVerDetalhes }) {
               <div className="loja-vazia">
                 <h3>Nenhum resultado encontrado.</h3>
                 <p>Não encontramos produtos para esta combinação de filtros.</p>
-                <button className="btn-limpar-filtros" onClick={() => { setCategoriaAtiva('Todos'); setMarcaAtiva('Todas'); }}>Resetar Filtros</button>
+                <button className="btn-limpar-filtros" onClick={() => { setCategoriaAtiva('Todos'); setMarcaAtiva('Todas'); trackEvent('catalog_filter', { filter_type: 'clear', filter_value: 'all' }); }}>Resetar Filtros</button>
               </div>
             )}
           </div>
-        </main>
+        </section>
       </div>
     </div>
   );

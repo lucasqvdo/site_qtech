@@ -13,7 +13,7 @@ function CardProduto({ produto, onAdicionar, onVerDetalhes }) {
       <div className="produto-img-placeholder">
         {produto.marca && <span className="marca-badge">{produto.marca}</span>}
         {produto.imagem ? (
-          <img src={produto.imagem} alt={produto.nome} />
+          <img src={produto.imagem} alt={produto.nome} loading="lazy" decoding="async" width="400" height="300" />
         ) : (
           <span>📷 Sem Imagem</span>
         )}
@@ -22,7 +22,7 @@ function CardProduto({ produto, onAdicionar, onVerDetalhes }) {
       <div className="produto-info">
         <div className="produto-textos">
           <span className="produto-categoria">{produto.categoria}</span>
-          <h4>{produto.nome}</h4>
+          <h3>{produto.nome}</h3>
           <p className="produto-desc">{produto.descricao}</p>
         </div>
         
@@ -36,7 +36,7 @@ function CardProduto({ produto, onAdicionar, onVerDetalhes }) {
             {/* Seletor de Quantidade */}
             <div className="contador-qty">
               <button onClick={handleDecrement} aria-label="Diminuir quantidade">-</button>
-              <span>{quantidade}</span>
+              <span aria-live="polite" aria-label={`Quantidade ${quantidade}`}>{quantidade}</span>
               <button onClick={handleIncrement} aria-label="Aumentar quantidade">+</button>
             </div>
             

@@ -1,29 +1,39 @@
-// src/App.jsx
 import './App.css';
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CarrinhoModal from './components/CarrinhoModal';
 import ProdutoModal from './components/ProdutoModal';
 import Seo from './components/Seo';
-import Home from './pages/Home';
-import QuemSomos from './pages/QuemSomos';
-import Servicos from './pages/Servicos';
-import Loja from './pages/Loja';
+import WhatsAppFloat from './components/WhatsAppFloat';
+import { whatsappUrl, trackEvent } from './lib/conversion';
 
+const Home = lazy(() => import('./pages/Home'));
+const QuemSomos = lazy(() => import('./pages/QuemSomos'));
+const Servicos = lazy(() => import('./pages/Servicos'));
+const Loja = lazy(() => import('./pages/Loja'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const CARRINHO_STORAGE_KEY = 'qtech-carrinho';
 
 function carregarCarrinhoSalvo() {
   try {
-    const salvo = localStorage.getItem(CARRINHO_STORAGE_KEY);
-    if (!salvo) return [];
-    const parsed = JSON.parse(salvo);
-    return Array.isArray(parsed) ? parsed.filter((item) => item && item.id) : [];
-  } catch {
-    return [];
-  }
+    const parsed = JSON.parse(localStorage.getItem(CARRINHO_STORAGE_KEY) || '[]');
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item) => item && item.id && Number.isFinite(item.qtd) && item.qtd > 0);
+  } catch { return []; }
+}
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      document.querySelector(hash)?.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash]);
+  return null;
 }
 
 function App() {
@@ -32,65 +42,52 @@ function App() {
   const [produtoSelecionado, setProdutoSelecionado] = useState(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(CARRINHO_STORAGE_KEY, JSON.stringify(carrinho));
-    } catch {
-      // Sem espaço no navegador: o orçamento continua na tela, só não é salvo.
-    }
+    try { localStorage.setItem(CARRINHO_STORAGE_KEY, JSON.stringify(carrinho)); } catch {}
   }, [carrinho]);
 
-  const adicionarAoOrçamento = (produto) => {
+  const adicionarAoOrcamento = (produto) => {
     const qtdAdicionada = produto.qtd || 1;
+    trackEvent('add_to_quote', { product_id: produto.id, product_name: produto.nome, category: produto.categoria, quantity: qtdAdicionada });
     setCarrinho((prev) => {
-      const itemExiste = prev.find(item => item.id === produto.id);
-      if (itemExiste) {
-        return prev.map(item => item.id === produto.id ? { ...item, qtd: item.qtd + qtdAdicionada } : item);
-      }
-      return [...prev, { ...produto, qtd: qtdAdicionada }];
+      const existe = prev.find((item) => item.id === produto.id);
+      return existe
+        ? prev.map((item) => item.id === produto.id ? { ...item, qtd: item.qtd + qtdAdicionada } : item)
+        : [...prev, { ...produto, qtd: qtdAdicionada }];
     });
   };
-
-  const removerDoCarrinho = (id) => setCarrinho(carrinho.filter(item => item.id !== id));
-
-  const alterarQuantidade = (id, delta) => {
-    setCarrinho(carrinho.map(item => item.id === id ? { ...item, qtd: Math.max(1, item.qtd + delta) } : item));
-  };
-
+  const abrirCarrinho = () => { trackEvent('open_quote', { item_count: carrinho.reduce((a, i) => a + i.qtd, 0) }); setIsCarrinhoAberto(true); };
+  const removerDoCarrinho = (id) => setCarrinho((prev) => prev.filter((item) => item.id !== id));
+  const alterarQuantidade = (id, delta) => setCarrinho((prev) => prev.map((item) => item.id === id ? { ...item, qtd: Math.max(1, item.qtd + delta) } : item));
   const enviarWhatsApp = () => {
-    if (carrinho.length === 0) return;
-    const lista = carrinho.map(p => `• ${p.qtd}x ${p.nome}`).join('\n');
-    const msg = `Olá QTECH! Gostaria de um orçamento para:\n\n${lista}`;
-    window.open(`https://wa.me/5511984489030?text=${encodeURIComponent(msg)}`, '_blank');
+    if (!carrinho.length) return;
+    const lista = carrinho.map((p) => `• ${p.qtd}x ${p.nome}`).join('\n');
+    trackEvent('send_quote_whatsapp', { item_count: carrinho.reduce((a, i) => a + i.qtd, 0), distinct_items: carrinho.length });
+    trackEvent('whatsapp_click', { placement: 'quote_cart' });
+    window.open(whatsappUrl(`Olá QTech! Vim pelo catálogo do site e gostaria de um orçamento para:\n\n${lista}`), '_blank', 'noopener,noreferrer');
   };
 
   return (
     <Router>
       <Seo />
+      <ScrollToTop />
       <div className="App">
-        <Header
-          itensNoCarrinho={carrinho.reduce((acc, curr) => acc + curr.qtd, 0)}
-          onAbrirCarrinho={() => setIsCarrinhoAberto(true)}
-        />
-        <main className="conteudo-principal">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/servicos" element={<Servicos />} />
-            <Route path="/quem-somos" element={<QuemSomos />} />
-            <Route path="/loja" element={<Loja onAdicionar={adicionarAoOrçamento} onVerDetalhes={setProdutoSelecionado} />} />
-          </Routes>
+        <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+        <Header itensNoCarrinho={carrinho.reduce((acc, curr) => acc + curr.qtd, 0)} onAbrirCarrinho={abrirCarrinho} />
+        <main id="conteudo" className="conteudo-principal">
+          <Suspense fallback={<p className="route-loading" role="status">Carregando…</p>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/servicos" element={<Servicos />} />
+              <Route path="/quem-somos" element={<QuemSomos />} />
+              <Route path="/loja" element={<Loja onAdicionar={adicionarAoOrcamento} onVerDetalhes={setProdutoSelecionado} onAbrirCarrinho={abrirCarrinho} />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
-        <CarrinhoModal
-          isOpen={isCarrinhoAberto}
-          carrinho={carrinho}
-          onClose={() => setIsCarrinhoAberto(false)}
-          onRemover={removerDoCarrinho}
-          onAlterarQtd={alterarQuantidade}
-          onFinalizar={enviarWhatsApp}
-        />
-        {produtoSelecionado && (
-          <ProdutoModal produto={produtoSelecionado} onClose={() => setProdutoSelecionado(null)} onAdicionar={adicionarAoOrçamento} />
-        )}
+        <WhatsAppFloat />
+        <CarrinhoModal isOpen={isCarrinhoAberto} carrinho={carrinho} onClose={() => setIsCarrinhoAberto(false)} onRemover={removerDoCarrinho} onAlterarQtd={alterarQuantidade} onFinalizar={enviarWhatsApp} />
+        {produtoSelecionado && <ProdutoModal produto={produtoSelecionado} onClose={() => setProdutoSelecionado(null)} onAdicionar={adicionarAoOrcamento} />}
       </div>
     </Router>
   );
