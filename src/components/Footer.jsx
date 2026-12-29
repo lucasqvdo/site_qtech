@@ -74,6 +74,12 @@ function Footer() {
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} QTech Segurança Eletrônica. Todos os direitos reservados.</p>
         <p className="footer-dev-info">Localizada em Diadema, atendendo toda São Paulo.</p>
+        <p className="footer-qtecnico">
+          QTécnico, plataforma da QTech para empresas e técnicos:{' '}
+          <a href="https://qtecnico.com.br" target="_blank" rel="noopener noreferrer">
+            qtecnico.com.br
+          </a>
+        </p>
       </div>
     </footer>
   );
