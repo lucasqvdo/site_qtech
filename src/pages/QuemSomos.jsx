@@ -129,7 +129,7 @@ function QuemSomos() {
           <div>
             <h2 id="dados-qtech">Dados da QTech</h2>
             <p>Av. Fábio Eduardo Ramos Esquivel, 2900 — Canhema, Diadema/SP, CEP 09941-202.</p>
-            <p>Atendimento de segunda a sexta, das 9h às 17h. Foco em São Paulo capital, com atendimento também no ABC paulista conforme o escopo e a agenda.</p>
+            <p>Atendimento de segunda a sexta, das 9h às 17h. Atendemos São Paulo capital e o ABC paulista, conforme o escopo e a agenda.</p>
           </div>
           <div className="about-facts-cta">
             <p>Conte o bairro, o tipo de imóvel e o que você precisa resolver.</p>

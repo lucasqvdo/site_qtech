@@ -12,7 +12,7 @@ const publicos = [
     itens: ['Câmeras nos pontos que importam', 'Fechadura eletrônica compatível com a porta', 'Wi-Fi cobrindo a casa e os equipamentos'],
     href: '/servicos/instalacao-cameras-cftv-sao-paulo',
     cta: 'Ver câmeras para residências',
-    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para minha casa em São Paulo. Pode me ajudar?',
+    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para minha casa. Pode me ajudar?',
     placement: 'home_casa',
   },
   {
@@ -21,7 +21,7 @@ const publicos = [
     itens: ['Acesso facial, biometria ou cartão', 'Câmeras em portaria, garagem e áreas comuns', 'Rede preparada para facial e CFTV'],
     href: '/servicos/controle-acesso-facial-sao-paulo',
     cta: 'Ver controle de acesso',
-    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para meu condomínio em São Paulo. Pode me ajudar?',
+    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para meu condomínio. Pode me ajudar?',
     placement: 'home_condominio',
   },
   {
@@ -30,7 +30,7 @@ const publicos = [
     itens: ['CFTV para loja, escritório ou galpão', 'Acesso por pessoa e área restrita', 'Rede e Wi-Fi dimensionados para a operação'],
     href: '/servicos/redes-wifi-profissional-sao-paulo',
     cta: 'Ver redes para empresas',
-    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para minha empresa em São Paulo. Pode me ajudar?',
+    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para minha empresa. Pode me ajudar?',
     placement: 'home_empresa',
   },
 ];
@@ -55,7 +55,7 @@ const perguntas = [
   ['O que preciso enviar para pedir orçamento?', 'Cidade ou bairro, tipo de imóvel, o que você quer resolver e fotos ou vídeo dos locais. Se já tiver equipamentos, envie também marca e modelo.'],
   ['Vocês instalam equipamento que eu já comprei?', 'Sim, após conferir compatibilidade, estado dos equipamentos e infraestrutura. Se algo não servir para o objetivo, explicamos antes de instalar.'],
   ['O preço depende só da quantidade de câmeras?', 'Não. Distância, passagem de cabos, altura, gravador, armazenamento, rede e energia também influenciam. Por isso o levantamento vem antes do fechamento.'],
-  ['Vocês atendem só São Paulo capital?', 'Nosso foco é São Paulo capital. Também atendemos o ABC paulista conforme o escopo e a agenda.'],
+  ['Quais regiões vocês atendem?', 'Atendemos São Paulo capital e o ABC paulista, conforme o escopo e a agenda. Conte a cidade ou bairro no primeiro contato para confirmarmos o atendimento.'],
 ];
 
 function Home() {
@@ -81,15 +81,15 @@ function Home() {
         />
         <div className="container home-hero-grid">
           <div className="hero-text">
-            <p className="status-badge"><span className="dot pulse" aria-hidden="true"></span> São Paulo capital e ABC</p>
-            <h1 id="home-titulo">Câmeras, acesso facial e redes em São Paulo</h1>
+            <p className="status-badge"><span className="dot pulse" aria-hidden="true"></span> Atendemos São Paulo capital e ABC</p>
+            <h1 id="home-titulo">Câmeras, acesso facial e redes para casa, condomínio e empresa</h1>
             <p>
               Projeto, instalação, configuração e manutenção para casas, condomínios e empresas —
               com levantamento antes da compra e teste na entrega.
             </p>
             <div className="hero-actions">
               <a
-                href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento de segurança eletrônica em São Paulo. Pode me ajudar?')}
+                href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento de segurança eletrônica. Pode me ajudar?')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-main btn-whatsapp-primary"
@@ -135,7 +135,7 @@ function Home() {
               </article>
             ))}
           </div>
-          <nav className="service-links" aria-label="Serviços em São Paulo">
+          <nav className="service-links" aria-label="Serviços da QTech">
             {servicos.map(([nome, href]) => <Link key={href} to={href}>{nome}</Link>)}
           </nav>
         </div>

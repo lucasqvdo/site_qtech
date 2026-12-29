@@ -18,7 +18,7 @@ export const servicosSeo = [
     titulo: 'Instalação de Câmeras e CFTV em São Paulo | QTech',
     descricao: 'Projeto e instalação de câmeras de segurança e CFTV em São Paulo capital e ABC, com acesso pelo celular, infraestrutura organizada e teste de entrega.',
     chamada: 'Veja os pontos que realmente importam, sem comprar câmera no escuro.',
-    intro: 'A QTech projeta e instala sistemas de câmeras para residências, comércios, condomínios e empresas em São Paulo capital, com atendimento também no ABC. O projeto considera ângulo, iluminação, gravação, rede, energia e acesso pelo celular antes da compra dos equipamentos.',
+    intro: 'A QTech projeta e instala sistemas de câmeras para residências, comércios, condomínios e empresas em São Paulo capital e no ABC. O projeto considera ângulo, iluminação, gravação, rede, energia e acesso pelo celular antes da compra dos equipamentos.',
     imagem: '/optimized/hero2-1280.webp',
     imagemAlt: 'Monitoramento por câmeras instalado pela QTech',
     publico: ['Residências e condomínios', 'Comércios e escritórios', 'Galpões, estacionamentos e áreas externas'],
@@ -130,7 +130,7 @@ export const paginasSeo = {
   },
   '/quem-somos': {
     titulo: 'Quem Somos | QTech Segurança Eletrônica',
-    descricao: 'Conheça a QTech, empresa de segurança eletrônica e infraestrutura de redes com foco em São Paulo capital e atendimento no ABC.',
+    descricao: 'Conheça a QTech, empresa de segurança eletrônica e infraestrutura de redes que atende São Paulo capital e o ABC paulista.',
     imagem: '/optimized/logo-512.webp'
   },
   '/loja': {

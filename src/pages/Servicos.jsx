@@ -9,9 +9,9 @@ function Servicos() {
     <div className="services-page">
       <section className="services-hero">
         <div className="container">
-          <span className="services-kicker">São Paulo capital e ABC</span>
-          <h1>Serviços de segurança eletrônica em São Paulo</h1>
-          <p>Projeto, instalação, configuração e manutenção para residências, condomínios, comércios e empresas. Nosso foco é a capital; também atendemos o ABC conforme o escopo.</p>
+          <span className="services-kicker">Atendemos São Paulo capital e ABC</span>
+          <h1>Serviços de segurança eletrônica</h1>
+          <p>Projeto, instalação, configuração e manutenção para residências, condomínios, comércios e empresas. Atendemos São Paulo capital e o ABC paulista, conforme o escopo e a agenda.</p>
         </div>
       </section>
       <section className="services-list" aria-label="Serviços da QTech">
