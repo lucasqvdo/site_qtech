@@ -16,7 +16,7 @@ export default function HomeSections() {
             {projetos.map((projeto) => (
               <article className="projeto-card" key={projeto.id}>
                 <a href={projeto.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver o vídeo do projeto ${projeto.titulo} no Instagram`}>
-                  <img className="projeto-imagem" src={projeto.imagem} alt={`Projeto ${projeto.titulo} em ${projeto.local}`} loading="lazy" decoding="async" width="800" height="450" />
+                  <span className="projeto-video-badge" aria-hidden="true">▶ Ver vídeo</span><img className="projeto-imagem" src={projeto.imagem} alt={`Projeto ${projeto.titulo} em ${projeto.local}`} loading="lazy" decoding="async" width="800" height="450" />
                 </a>
                 <p className="projeto-data">{projeto.data} — {projeto.local}</p>
                 <h3>{projeto.titulo}</h3>

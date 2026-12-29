@@ -53,7 +53,10 @@ function Footer() {
                 📧 lucas.qtech@gmail.com
               </a>
             </li>
-            <li>📍 São Paulo capital e ABC</li>
+            <li>📍 Av. Fábio Eduardo Ramos Esquivel, 2900<br />Canhema, Diadema/SP — CEP 09941-202</li>
+            <li>🕘 Segunda a sexta, das 9h às 17h</li>
+            <li>Foco em São Paulo capital, com atendimento também no ABC.</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=QTECH&query_place_id=ChIJ25M5hoqrmkkRLUJ9nyGXPBY" target="_blank" rel="noopener noreferrer">Ver a QTech no Google Maps</a></li>
           </ul>
         </div>
 

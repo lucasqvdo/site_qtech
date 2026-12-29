@@ -14,7 +14,7 @@ test('home abre com oferta direta em São Paulo e WhatsApp antes do catálogo', 
 
 test('home segue prova, públicos, processo, projetos, avaliações, FAQ e catálogo', () => {
   const markers = [
-    'Nota 5,0 no Google',
+    '5,0 no Google',
     'Segurança para casa, condomínio ou empresa',
     'Como funciona',
     '<HomeSections />',

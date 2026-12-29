@@ -37,7 +37,7 @@ function QuemSomos() {
             {/* NOVO: Nome e Cargo abaixo da foto */}
             <div className="founder-caption">
               <strong>Lucas Quevedo</strong>
-              <span>CEO da QTECH</span>
+              <span>Fundador e responsável técnico</span>
             </div>
 
           </div>
@@ -121,6 +121,20 @@ function QuemSomos() {
             "Segurança não é custo, é investimento para preservar o que levou anos para ser construído."
           </blockquote>
           <cite>— Lucas Quevedo</cite>
+        </div>
+      </section>
+
+      <section className="about-facts" aria-labelledby="dados-qtech">
+        <div className="container about-facts-grid">
+          <div>
+            <h2 id="dados-qtech">Dados da QTech</h2>
+            <p>Av. Fábio Eduardo Ramos Esquivel, 2900 — Canhema, Diadema/SP, CEP 09941-202.</p>
+            <p>Atendimento de segunda a sexta, das 9h às 17h. Foco em São Paulo capital, com atendimento também no ABC paulista conforme o escopo e a agenda.</p>
+          </div>
+          <div className="about-facts-cta">
+            <p>Conte o bairro, o tipo de imóvel e o que você precisa resolver.</p>
+            <a href={whatsappUrl('Olá, vim pela página Quem Somos da QTech e quero um orçamento. Pode me ajudar?')} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'about_final' })}>Pedir orçamento no WhatsApp</a>
+          </div>
         </div>
       </section>
     </div>

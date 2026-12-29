@@ -32,7 +32,7 @@ export const avaliacoes = [
     data: 'há 6 meses',
     nota: 5,
     texto:
-      'Atendimento de excelência. Rápido e prático, atendeu minhas expectativas. Super indico….',
+      'Atendimento de excelência. Rápido e prático, atendeu minhas expectativas. Super indico.',
   },
   {
     id: 'rosana-dreger',

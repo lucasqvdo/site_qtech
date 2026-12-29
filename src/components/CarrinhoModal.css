@@ -100,3 +100,14 @@
 .btn-fechar-gaveta{min-width:48px;min-height:48px}
 .mini-seletor-qtd button{width:44px;height:44px}
 .btn-remover-item,.btn-continuar{min-height:44px}
+
+.carrinho-drawer{width:min(420px,100vw);height:100dvh}
+.carrinho-overlay{height:100dvh}
+@media(max-width:640px){
+  .carrinho-header{padding:20px}
+  .carrinho-corpo{padding:8px 20px}
+  .carrinho-footer{padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+  .item-img-box{width:64px;height:64px;flex:0 0 64px}
+  .carrinho-item{gap:12px}
+  .item-controles{flex-wrap:wrap;gap:8px}
+}

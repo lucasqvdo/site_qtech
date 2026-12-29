@@ -31,3 +31,17 @@
   .service-seo-hero img { height: 280px; }
   .service-area, .service-seo-final { padding: 24px; }
 }
+
+/* Correção avaliação cliente: corpo claro com texto escuro */
+.service-seo-page{background:#fff;color:#264653}
+.service-seo-hero{color:#e8f1f2}
+.service-seo-section h2{color:#264653}
+.service-seo-card{background:#f8fbfb;border:1px solid rgba(38,70,83,.12);color:#264653}
+.service-seo-two li{color:#3d555f}
+.service-area{background:#eef7f5;color:#264653}
+.service-faq details{border-bottom:1px solid rgba(38,70,83,.16)}
+.service-faq summary{color:#264653}
+.service-faq p{color:#52666e}
+.service-related a{background:#f8fbfb;border:1px solid rgba(38,70,83,.12);color:#264653}
+.service-related a:hover,.service-related a:focus-visible{background:#eef7f5;border-color:#2a9d8f}
+.service-seo-final{color:#e8f1f2}

@@ -15,6 +15,10 @@ const Servicos = lazy(() => import('./pages/Servicos'));
 const ServicoSeo = lazy(() => import('./pages/ServicoSeo'));
 const Loja = lazy(() => import('./pages/Loja'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const prefetchRotas = () => {
+  import('./pages/Servicos'); import('./pages/Loja');
+  import('./pages/QuemSomos'); import('./pages/ServicoSeo');
+};
 const CARRINHO_STORAGE_KEY = 'qtech-carrinho';
 
 function carregarCarrinhoSalvo() {
@@ -46,6 +50,12 @@ function App() {
     try { localStorage.setItem(CARRINHO_STORAGE_KEY, JSON.stringify(carrinho)); } catch {}
   }, [carrinho]);
 
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+    const id = idle(prefetchRotas, { timeout: 2500 });
+    return () => { if (window.cancelIdleCallback) window.cancelIdleCallback(id); };
+  }, []);
+
   const adicionarAoOrcamento = (produto) => {
     const qtdAdicionada = produto.qtd || 1;
     trackEvent('add_to_quote', { product_id: produto.id, product_name: produto.nome, category: produto.categoria, quantity: qtdAdicionada });
@@ -75,7 +85,7 @@ function App() {
         <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <Header itensNoCarrinho={carrinho.reduce((acc, curr) => acc + curr.qtd, 0)} onAbrirCarrinho={abrirCarrinho} />
         <main id="conteudo" className="conteudo-principal">
-          <Suspense fallback={<p className="route-loading" role="status">Carregando…</p>}>
+          <Suspense fallback={<div className="route-loading" role="status" aria-label="Carregando página"><span className="route-skeleton" aria-hidden="true"></span></div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/servicos" element={<Servicos />} />
