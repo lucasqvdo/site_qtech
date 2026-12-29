@@ -33,8 +33,8 @@ function Footer() {
             <Link to="/quem-somos" onClick={scrollToTop}>Quem Somos</Link>
             <Link to="/servicos" onClick={scrollToTop}>Serviços</Link>
             <Link to="/loja" onClick={scrollToTop}>Catálogo de Produtos</Link>
-            <Link to="/servicos/instalacao-cameras-cftv-sao-paulo" onClick={scrollToTop}>Câmeras em São Paulo</Link>
-            <Link to="/servicos/controle-acesso-facial-sao-paulo" onClick={scrollToTop}>Acesso facial em São Paulo</Link>
+            <Link to="/servicos/instalacao-cameras-cftv-sao-paulo" onClick={scrollToTop}>Câmeras e CFTV</Link>
+            <Link to="/servicos/controle-acesso-facial-sao-paulo" onClick={scrollToTop}>Controle de acesso facial</Link>
             <Link to="/servicos/fechaduras-eletronicas-sao-paulo" onClick={scrollToTop}>Fechaduras eletrônicas</Link>
           </nav>
         </div>
@@ -55,7 +55,7 @@ function Footer() {
             </li>
             <li>📍 Av. Fábio Eduardo Ramos Esquivel, 2900<br />Canhema, Diadema/SP — CEP 09941-202</li>
             <li>🕘 Segunda a sexta, das 9h às 17h</li>
-            <li>Foco em São Paulo capital, com atendimento também no ABC.</li>
+            <li>Atendemos São Paulo capital e o ABC paulista.</li>
             <li><a href="https://www.google.com/maps/search/?api=1&query=QTECH&query_place_id=ChIJ25M5hoqrmkkRLUJ9nyGXPBY" target="_blank" rel="noopener noreferrer">Ver a QTech no Google Maps</a></li>
           </ul>
         </div>
@@ -80,7 +80,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} QTech Segurança Eletrônica. Todos os direitos reservados.</p>
-        <p className="footer-dev-info">Foco em São Paulo capital, com atendimento também no ABC paulista.</p>
+        <p className="footer-dev-info">Atendemos São Paulo capital e o ABC paulista.</p>
         <p className="footer-qtecnico">
           QTécnico, plataforma da QTech para empresas e técnicos:{' '}
           <a href="https://qtecnico.com.br" target="_blank" rel="noopener noreferrer">

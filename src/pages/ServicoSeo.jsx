@@ -53,7 +53,7 @@ export default function ServicoSeo() {
 
       <section className="container service-seo-section service-area" aria-labelledby="area-atendida">
         <h2 id="area-atendida">Área atendida</h2>
-        <p>Nosso foco é <strong>São Paulo capital</strong>. Também atendemos o ABC paulista, incluindo {CIDADES_ABC.join(', ')}, conforme o escopo e a agenda. Conte o bairro e o tipo de imóvel no primeiro contato para confirmarmos o atendimento.</p>
+        <p>Atendemos <strong>São Paulo capital e o ABC paulista</strong>, incluindo {CIDADES_ABC.join(', ')}, conforme o escopo e a agenda. Conte a cidade ou bairro e o tipo de imóvel no primeiro contato para confirmarmos o atendimento.</p>
       </section>
 
       <section className="container service-seo-section" aria-labelledby="perguntas">
@@ -66,7 +66,7 @@ export default function ServicoSeo() {
       </section>
 
       <section className="container service-seo-section" aria-labelledby="outros-servicos">
-        <h2 id="outros-servicos">Outros serviços em São Paulo</h2>
+        <h2 id="outros-servicos">Outros serviços da QTech</h2>
         <div className="service-related">
           {outros.map((item) => <Link key={item.slug} to={`/servicos/${item.slug}`}>{item.curto}<span aria-hidden="true"> →</span></Link>)}
         </div>

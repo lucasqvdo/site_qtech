@@ -5,7 +5,7 @@ import { paginasSeo, servicosSeo } from '../src/data/servicosSeo.js';
 import { categoriaCatalogo, filtrarProdutos, normalizarTexto } from '../src/lib/catalogo.js';
 import { tabelaProdutos } from '../src/data/produtos.js';
 
-test('serviços SEO seguem ordem e foco em São Paulo', () => {
+test('serviços SEO seguem ordem e mantêm páginas de São Paulo', () => {
   assert.deepEqual(servicosSeo.map((s) => s.curto), [
     'Câmeras e CFTV',
     'Controle de acesso e facial',
