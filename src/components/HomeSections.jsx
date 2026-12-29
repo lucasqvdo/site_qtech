@@ -1,15 +1,16 @@
 import React from 'react';
 import { projetos } from '../data/projetos';
 import { avaliacoes, avaliacoesResumo } from '../data/avaliacoes';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 
 export default function HomeSections() {
   return (<>
       {/* SEÇÃO DE PROJETOS REAIS */}
       <section className="projetos" aria-labelledby="projetos-reais">
         <div className="container">
-          <h2 id="projetos-reais">Projetos reais da QTECH</h2>
+          <h2 id="projetos-reais">Projetos reais e o resultado entregue</h2>
           <p className="projetos-intro">
-            Trabalho em campo, com lugar, data e resultado. Veja o vídeo de cada projeto no Instagram.
+            Escopo, lugar e resultado de trabalhos em campo. Veja também o vídeo de cada projeto no Instagram.
           </p>
           <div className="projetos-grid">
             {projetos.map((projeto) => (
@@ -19,7 +20,7 @@ export default function HomeSections() {
                 </a>
                 <p className="projeto-data">{projeto.data} — {projeto.local}</p>
                 <h3>{projeto.titulo}</h3>
-                <p>{projeto.descricao}</p>
+                <p><strong>Resultado:</strong> {projeto.descricao}</p>
                 <div className="projeto-tags">
                   {projeto.tags.map((tag) => (
                     <span className="projeto-tag" key={tag}>{tag}</span>
@@ -31,6 +32,9 @@ export default function HomeSections() {
               </article>
             ))}
           </div>
+          <p className="section-cta">
+            <a href={whatsappUrl('Olá, vim pelo site da QTech, vi os projetos reais e quero um projeto assim. Pode me ajudar?')} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'home_projects' })}>Quero um projeto assim</a>
+          </p>
         </div>
       </section>
 
@@ -53,6 +57,9 @@ export default function HomeSections() {
               </article>
             ))}
           </div>
+          <p className="section-cta">
+            <a href={whatsappUrl('Olá, vim pelo site da QTech e quero pedir um orçamento. Pode me ajudar?')} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'home_reviews' })}>Pedir orçamento no WhatsApp</a>
+          </p>
           <p className="avaliacoes-fonte">
             <a href={avaliacoesResumo.mapsUrl} target="_blank" rel="noopener noreferrer">
               Ver todas as avaliações no Google
