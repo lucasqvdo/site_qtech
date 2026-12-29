@@ -1,141 +1,197 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-const HomeSections = lazy(() => import('../components/HomeSections'));
 import './Home.css';
-import { whatsappUrl, trackWhatsAppClick, serviceWhatsAppMessage } from '../lib/conversion';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
+
+const HomeSections = lazy(() => import('../components/HomeSections'));
+
+const publicos = [
+  {
+    titulo: 'Para sua casa',
+    problema: 'Veja quem chegou, acompanhe as câmeras pelo celular e entre sem depender só da chave.',
+    itens: ['Câmeras nos pontos que importam', 'Fechadura eletrônica compatível com a porta', 'Wi-Fi cobrindo a casa e os equipamentos'],
+    href: '/servicos/instalacao-cameras-cftv-sao-paulo',
+    cta: 'Ver câmeras para residências',
+    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para minha casa em São Paulo. Pode me ajudar?',
+    placement: 'home_casa',
+  },
+  {
+    titulo: 'Para seu condomínio',
+    problema: 'Organize portaria, acessos e áreas comuns com registro de quem entra e imagem onde precisa.',
+    itens: ['Acesso facial, biometria ou cartão', 'Câmeras em portaria, garagem e áreas comuns', 'Rede preparada para facial e CFTV'],
+    href: '/servicos/controle-acesso-facial-sao-paulo',
+    cta: 'Ver controle de acesso',
+    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para meu condomínio em São Paulo. Pode me ajudar?',
+    placement: 'home_condominio',
+  },
+  {
+    titulo: 'Para sua empresa',
+    problema: 'Proteja estoque, equipe e operação sem travar a rotina de quem precisa circular.',
+    itens: ['CFTV para loja, escritório ou galpão', 'Acesso por pessoa e área restrita', 'Rede e Wi-Fi dimensionados para a operação'],
+    href: '/servicos/redes-wifi-profissional-sao-paulo',
+    cta: 'Ver redes para empresas',
+    whatsapp: 'Olá, vim pelo site da QTech e quero um orçamento para minha empresa em São Paulo. Pode me ajudar?',
+    placement: 'home_empresa',
+  },
+];
+
+const servicos = [
+  ['Câmeras e CFTV', '/servicos/instalacao-cameras-cftv-sao-paulo'],
+  ['Acesso facial', '/servicos/controle-acesso-facial-sao-paulo'],
+  ['Redes e Wi-Fi', '/servicos/redes-wifi-profissional-sao-paulo'],
+  ['Fechaduras eletrônicas', '/servicos/fechaduras-eletronicas-sao-paulo'],
+  ['Manutenção', '/servicos/manutencao-cftv-seguranca-eletronica-sao-paulo'],
+];
+
+const etapas = [
+  ['Contato', 'Você conta o objetivo, a cidade ou bairro e envia fotos ou vídeo do local.'],
+  ['Levantamento', 'Conferimos pontos, distâncias, rede, energia e equipamentos existentes.'],
+  ['Proposta', 'Você recebe escopo e itens separados para comparar antes de fechar.'],
+  ['Instalação', 'Instalamos com infraestrutura organizada e identificação dos pontos.'],
+  ['Teste e entrega', 'Testamos imagem, acesso e aplicativo com você e orientamos o uso.'],
+];
+
+const perguntas = [
+  ['O que preciso enviar para pedir orçamento?', 'Cidade ou bairro, tipo de imóvel, o que você quer resolver e fotos ou vídeo dos locais. Se já tiver equipamentos, envie também marca e modelo.'],
+  ['Vocês instalam equipamento que eu já comprei?', 'Sim, após conferir compatibilidade, estado dos equipamentos e infraestrutura. Se algo não servir para o objetivo, explicamos antes de instalar.'],
+  ['O preço depende só da quantidade de câmeras?', 'Não. Distância, passagem de cabos, altura, gravador, armazenamento, rede e energia também influenciam. Por isso o levantamento vem antes do fechamento.'],
+  ['Vocês atendem só São Paulo capital?', 'Nosso foco é São Paulo capital. Também atendemos o ABC paulista conforme o escopo e a agenda.'],
+];
 
 function Home() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const slides = [
-    {
-      id: 0,
-      tag: "INFRAESTRUTURA",
-      title: "Onde há segurança,",
-      subtitle: "a vida acontece em paz.",
-      desc: "Cuidamos da tecnologia invisível que protege o seu mundo. Vá viajar, trabalhe ou descanse com a certeza de que seu patrimônio está blindado por especialistas.",
-      type: "hero",
-      image: 1
-    },
-    {
-      id: 1,
-      tag: "Câmeras IP",
-      title: "A certeza de que tudo está bem,",
-      subtitle: "na palma da sua mão.",
-      desc: "Conectividade de alta performance e câmeras de alta fidelidade instaladas por especialistas. Acesse suas imagens em tempo real, de qualquer lugar do mundo, com transmissão fluida.",
-      type: "service",
-      image: 2
-    },
-    {
-      id: 2,
-      tag: "CONTROLE DE ACESSO",
-      title: "A certeza de quem entra.",
-      subtitle: " A paz de quem fica.",
-      desc: "Proteja os acessos da sua empresa ou condomínio com o que há de mais seguro. Tecnologia biométrica e facial de alta precisão para garantir que apenas pessoas autorizadas passem.",
-      type: "service",
-      image: 3
-    }
-  ];
-
-  // Lógica de Troca Automática com Reset no Clique
-  useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = setInterval(() => setActiveSlide((prev) => (prev + 1) % slides.length), 8000);
-    return () => clearInterval(timer);
-  }, [activeSlide, paused, slides.length]);
-
   return (
     <div className="home-page">
-      <section className="hero-refined" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-        {slides.map((slide, index) => (
-          <div key={slide.id} className={`slide-container ${activeSlide === index ? 'active' : ''}`} aria-hidden={activeSlide !== index}>
-            {activeSlide === index && (
-              <img
-                className="hero-bg-img"
-                src={`/optimized/hero${slide.image}-1280.webp`}
-                srcSet={`/optimized/hero${slide.image}-768.webp 768w, /optimized/hero${slide.image}-1280.webp 1280w, /optimized/hero${slide.image}-1536.webp 1536w`}
-                sizes="100vw"
-                alt=""
-                width="1536"
-                height="1024"
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                decoding="async"
-              />
-            )}
-            <div className="container hero-grid">
-              <div className="hero-text">
-                <div className="status-badge">
-                  <span className="dot pulse"></span> {slide.tag}
-                </div>
-                {index === 0 ? (
-                  <h1>{slide.title} <span>{slide.subtitle}</span></h1>
-                ) : (
-                  <h2>{slide.title} <span>{slide.subtitle}</span></h2>
-                )}
-                <p>{slide.desc}</p>
-                <div className="hero-actions">
-                  <a href={whatsappUrl(serviceWhatsAppMessage(slide.tag.toLowerCase()))} target="_blank" rel="noopener noreferrer" className="btn-main btn-whatsapp-primary" onClick={() => trackWhatsAppClick({ placement: 'hero', service: slide.tag })}>Pedir orçamento no WhatsApp</a>
-                  <Link to="/loja" className="btn-outline">Explorar Catálogo</Link>
-                </div>
-              </div>
-
-              {slide.type === "hero" && (
-                <div className="hero-visual">
-                  <div className="glass-card">
-                    <div className="glass-header">
-                      <span className="icon-shield">📱</span>
-                      <span className="live-tag">ONLINE</span>
-                    </div>
-                    <h4>Controle Total</h4>
-                    <p>Você no comando de onde estiver.</p>
-                    <div className="stat-line"></div>
-                    <div className="stat-line short"></div>
-                  </div>
-                </div>
-              )}
+      <section className="home-hero" aria-labelledby="home-titulo">
+        <img
+          className="hero-bg-img"
+          src="/optimized/hero2-1280.webp"
+          srcSet="/optimized/hero2-768.webp 768w, /optimized/hero2-1280.webp 1280w, /optimized/hero2-1536.webp 1536w"
+          sizes="100vw"
+          alt=""
+          width="1536"
+          height="1024"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="container home-hero-grid">
+          <div className="hero-text">
+            <p className="status-badge"><span className="dot pulse" aria-hidden="true"></span> São Paulo capital e ABC</p>
+            <h1 id="home-titulo">Câmeras, acesso facial e redes em São Paulo</h1>
+            <p>
+              Projeto, instalação, configuração e manutenção para casas, condomínios e empresas —
+              com levantamento antes da compra e teste na entrega.
+            </p>
+            <div className="hero-actions">
+              <a
+                href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento de segurança eletrônica em São Paulo. Pode me ajudar?')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-main btn-whatsapp-primary"
+                onClick={() => trackWhatsAppClick({ placement: 'hero' })}
+              >
+                Pedir orçamento no WhatsApp
+              </a>
+              <Link to="/servicos" className="btn-outline">Ver serviços</Link>
             </div>
           </div>
-        ))}
-
-        <div className="slide-indicators">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              className={`indicator ${activeSlide === i ? 'active' : ''}`}
-              onClick={() => setActiveSlide(i)}
-              aria-label={`Ir para o slide ${i + 1}`}
-              aria-current={activeSlide === i}
-            ><span aria-hidden="true"></span></button>
-          ))}
-          <button type="button" className="hero-pause" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? 'Retomar slides' : 'Pausar slides'}</button>
+          <aside className="hero-proof" aria-label="Provas da QTech">
+            <p className="hero-proof-rating"><span aria-label="5 de 5 estrelas">★★★★★</span> <strong>5,0 no Google</strong></p>
+            <p>Projetos reais, com lugar e resultado.</p>
+            <p className="hero-proof-brands">Intelbras · Hikvision · Control iD · TWG</p>
+          </aside>
         </div>
       </section>
 
-      {/* SEÇÃO DE DIFERENCIAIS */}
-      <section className="pain-points" aria-labelledby="servicos-destaque">
-        <div className="container"><h2 id="servicos-destaque">Serviços de segurança eletrônica e infraestrutura</h2></div>
+      <section className="proof-strip" aria-label="Resumo de confiança">
+        <div className="container proof-strip-grid">
+          <p><strong>Nota 5,0 no Google</strong><span>Avaliações de clientes no perfil da QTech.</span></p>
+          <p><strong>Projetos reais</strong><span>Escopo e resultado mostrados nesta página.</span></p>
+          <p><strong>Marcas trabalhadas</strong><span>Intelbras, Hikvision, Control iD e TWG.</span></p>
+        </div>
+      </section>
+
+      <section className="audience" aria-labelledby="para-quem">
         <div className="container">
-          <p className="seo-section-intro">A QTECH projeta e instala soluções de câmeras de segurança, controle de acesso, alarmes e infraestrutura de redes para residências, condomínios e empresas em São Paulo capital, com atendimento também no ABC.</p>          <div className="grid-3">
-            <Link className="pain-card" to="/servicos/instalacao-cameras-cftv-sao-paulo">
-              <h3>Câmeras e CFTV em São Paulo</h3>
-              <p>Projeto, instalação, gravação e acesso pelo celular com infraestrutura organizada.</p>
-            </Link>
-            <Link className="pain-card" to="/servicos/controle-acesso-facial-sao-paulo">
-              <h3>Controle de acesso e facial</h3>
-              <p>Facial, biometria e cartão para condomínios, empresas e áreas restritas.</p>
-            </Link>
-            <Link className="pain-card" to="/servicos/redes-wifi-profissional-sao-paulo">
-              <h3>Redes e Wi-Fi profissional</h3>
-              <p>Cabeamento, switches e Wi-Fi dimensionados para a operação e para a segurança.</p>
-            </Link>
+          <p className="section-kicker">Comece pelo seu cenário</p>
+          <h2 id="para-quem">Segurança para casa, condomínio ou empresa</h2>
+          <div className="grid-3 audience-grid">
+            {publicos.map((publico) => (
+              <article className="audience-card" key={publico.titulo}>
+                <h3>{publico.titulo}</h3>
+                <p>{publico.problema}</p>
+                <ul>
+                  {publico.itens.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <div className="audience-actions">
+                  <Link to={publico.href}>{publico.cta}</Link>
+                  <a
+                    href={whatsappUrl(publico.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick({ placement: publico.placement })}
+                  >
+                    Pedir orçamento
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
+          <nav className="service-links" aria-label="Serviços em São Paulo">
+            {servicos.map(([nome, href]) => <Link key={href} to={href}>{nome}</Link>)}
+          </nav>
+        </div>
+      </section>
+
+      <section className="how-it-works" aria-labelledby="como-funciona">
+        <div className="container">
+          <p className="section-kicker">Sem comprar no escuro</p>
+          <h2 id="como-funciona">Como funciona</h2>
+          <ol className="steps-grid">
+            {etapas.map(([titulo, texto], index) => (
+              <li key={titulo}>
+                <span aria-hidden="true">{index + 1}</span>
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <Suspense fallback={null}><HomeSections /></Suspense>
 
-      {/* SEÇÃO INSTITUCIONAL — QTÉCNICO (empresas e técnicos) */}
+      <section className="home-faq" aria-labelledby="perguntas-frequentes">
+        <div className="container home-faq-grid">
+          <div>
+            <p className="section-kicker">Antes de fechar</p>
+            <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+            <p>As condições do seu projeto são apresentadas na proposta, antes do fechamento.</p>
+          </div>
+          <div className="faq-list">
+            {perguntas.map(([pergunta, resposta]) => (
+              <details key={pergunta}>
+                <summary>{pergunta}</summary>
+                <p>{resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="catalog-cta" aria-labelledby="catalogo-titulo">
+        <div className="container catalog-cta-box">
+          <div>
+            <p className="section-kicker">Equipamentos</p>
+            <h2 id="catalogo-titulo">Já sabe o modelo que procura?</h2>
+            <p>
+              Busque no catálogo por nome, modelo, marca ou categoria e monte o orçamento.
+              O valor final do projeto depende também da infraestrutura e da instalação.
+            </p>
+          </div>
+          <Link to="/loja" className="catalog-link">Buscar no catálogo</Link>
+        </div>
+      </section>
+
       <section className="qtecnico" aria-labelledby="qtecnico-titulo">
         <div className="container">
           <div className="qtecnico-box">
@@ -149,25 +205,25 @@ function Home() {
                 QTech pelo WhatsApp.
               </p>
             </div>
-            <a
-              href="https://qtecnico.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="qtecnico-link"
-            >
+            <a href="https://qtecnico.com.br" target="_blank" rel="noopener noreferrer" className="qtecnico-link">
               Acessar qtecnico.com.br <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO CTA FINAL */}
       <section className="home-cta">
         <div className="container">
           <div className="cta-box">
-            <h2>Pronto para assumir o controle?</h2>
-            <p>Solicite uma análise técnica especializada.</p>
-            <a href={whatsappUrl('Olá, vim pelo site da QTech e quero uma análise técnica especializada. Pode me ajudar?')} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" onClick={() => trackWhatsAppClick({ placement: 'home_final_cta' })}>
+            <h2>Conte o que você precisa proteger</h2>
+            <p>Envie cidade ou bairro, tipo de imóvel e fotos do local. A QTech responde com o próximo passo do levantamento.</p>
+            <a
+              href={whatsappUrl('Olá, vim pelo site da QTech e quero um orçamento. Vou enviar cidade/bairro, tipo de imóvel e fotos do local.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-whatsapp"
+              onClick={() => trackWhatsAppClick({ placement: 'home_final_cta' })}
+            >
               Pedir orçamento no WhatsApp
             </a>
           </div>
