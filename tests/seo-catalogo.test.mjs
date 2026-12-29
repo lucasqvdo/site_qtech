@@ -37,3 +37,9 @@ test('sitemap público contém as cinco páginas de serviço', async () => {
   for (const servico of servicosSeo) assert.match(sitemap, new RegExp(`/servicos/${servico.slug}`));
   assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });
+
+test('página de redes usa imagem própria de Wi-Fi', () => {
+  const redes = servicosSeo.find((s) => s.slug === 'redes-wifi-profissional-sao-paulo');
+  assert.equal(redes.imagem, '/optimized/redes-wifi-1280.webp');
+  assert.match(redes.imagemAlt, /Wi-Fi/);
+});
