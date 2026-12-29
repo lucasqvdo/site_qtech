@@ -1,32 +1,30 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './Servicos.css';
-import { whatsappUrl, trackWhatsAppClick, serviceWhatsAppMessage } from '../lib/conversion';
-
-const servicos = [
-  { id: 'cftv', title: 'CFTV e câmeras de segurança', text: 'Projeto, instalação, configuração e manutenção de sistemas de monitoramento para residências, comércios, condomínios e empresas, com acesso remoto e infraestrutura adequada.' },
-  { id: 'controle-de-acesso', title: 'Controle de acesso', text: 'Soluções com biometria, reconhecimento facial, fechaduras eletrônicas, controladores e catracas para organizar e proteger o acesso de pessoas.' },
-  { id: 'alarmes', title: 'Alarmes e sensores', text: 'Instalação e configuração de centrais de alarme, sensores e dispositivos de proteção integrados às necessidades de cada ambiente.' },
-  { id: 'redes', title: 'Redes e cabeamento estruturado', text: 'Infraestrutura de rede, organização de cabeamento, switches, Wi-Fi e conectividade para sustentar sistemas de segurança e ambientes corporativos.' },
-  { id: 'automacao', title: 'Automação e integração', text: 'Integração de dispositivos e soluções de automação para tornar a operação mais prática, segura e centralizada.' }
-];
+import { servicosSeo } from '../data/servicosSeo';
+import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 
 function Servicos() {
   return (
     <div className="services-page">
       <section className="services-hero">
         <div className="container">
-          <span className="services-kicker">QTECH Segurança Eletrônica</span>
-          <h1>Serviços de segurança eletrônica e infraestrutura</h1>
-          <p>Projetos técnicos para proteger pessoas, patrimônios e operações com soluções de CFTV, controle de acesso, alarmes, redes e automação.</p>
+          <span className="services-kicker">São Paulo capital e ABC</span>
+          <h1>Serviços de segurança eletrônica em São Paulo</h1>
+          <p>Projeto, instalação, configuração e manutenção para residências, condomínios, comércios e empresas. Nosso foco é a capital; também atendemos o ABC conforme o escopo.</p>
         </div>
       </section>
-      <section className="services-list" aria-label="Serviços da QTECH">
+      <section className="services-list" aria-label="Serviços da QTech">
         <div className="container services-grid">
-          {servicos.map((servico) => (
-            <article id={servico.id} className="service-card" key={servico.id}>
-              <h2>{servico.title}</h2>
-              <p>{servico.text}</p>
-              <a href={whatsappUrl(serviceWhatsAppMessage(servico.title.toLowerCase()))} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'services_card', service: servico.id })}>Solicitar análise técnica no WhatsApp</a>
+          {servicosSeo.map((servico) => (
+            <article className="service-card" key={servico.slug}>
+              <p className="service-order">{String(servico.ordem).padStart(2, '0')}</p>
+              <h2>{servico.nome}</h2>
+              <p>{servico.descricao}</p>
+              <div className="service-card-actions">
+                <Link to={`/servicos/${servico.slug}`}>Ver como funciona</Link>
+                <a href={whatsappUrl(`Olá, vim pelo site da QTech e quero um orçamento de ${servico.whatsapp}. Pode me ajudar?`)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'services_card', service: servico.slug })}>Pedir orçamento</a>
+              </div>
             </article>
           ))}
         </div>

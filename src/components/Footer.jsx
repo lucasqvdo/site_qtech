@@ -33,6 +33,9 @@ function Footer() {
             <Link to="/quem-somos" onClick={scrollToTop}>Quem Somos</Link>
             <Link to="/servicos" onClick={scrollToTop}>Serviços</Link>
             <Link to="/loja" onClick={scrollToTop}>Catálogo de Produtos</Link>
+            <Link to="/servicos/instalacao-cameras-cftv-sao-paulo" onClick={scrollToTop}>Câmeras em São Paulo</Link>
+            <Link to="/servicos/controle-acesso-facial-sao-paulo" onClick={scrollToTop}>Acesso facial em São Paulo</Link>
+            <Link to="/servicos/fechaduras-eletronicas-sao-paulo" onClick={scrollToTop}>Fechaduras eletrônicas</Link>
           </nav>
         </div>
 
@@ -50,7 +53,7 @@ function Footer() {
                 📧 lucas.qtech@gmail.com
               </a>
             </li>
-            <li>📍 Diadema - SP</li>
+            <li>📍 São Paulo capital e ABC</li>
           </ul>
         </div>
 
@@ -74,7 +77,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} QTech Segurança Eletrônica. Todos os direitos reservados.</p>
-        <p className="footer-dev-info">Localizada em Diadema, atendendo toda São Paulo.</p>
+        <p className="footer-dev-info">Foco em São Paulo capital, com atendimento também no ABC paulista.</p>
         <p className="footer-qtecnico">
           QTécnico, plataforma da QTech para empresas e técnicos:{' '}
           <a href="https://qtecnico.com.br" target="_blank" rel="noopener noreferrer">

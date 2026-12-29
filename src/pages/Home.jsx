@@ -116,19 +116,19 @@ function Home() {
       <section className="pain-points" aria-labelledby="servicos-destaque">
         <div className="container"><h2 id="servicos-destaque">Serviços de segurança eletrônica e infraestrutura</h2></div>
         <div className="container">
-          <p className="seo-section-intro">A QTECH projeta e instala soluções de câmeras de segurança, controle de acesso, alarmes e infraestrutura de redes para residências e empresas em São Paulo.</p>          <div className="grid-3">
-            <div className="pain-card">
-              <h3>CFTV e câmeras de segurança</h3>
-              <p>Nossa infraestrutura preventiva garante acesso 24h sem travamentos.</p>
-            </div>
-            <div className="pain-card">
-              <h3>Redes e infraestrutura</h3>
-              <p>Projetamos redes Mesh e cabeamento estruturado para cobertura total.</p>
-            </div>
-            <div className="pain-card">
-              <h3>Controle de acesso e alarmes</h3>
-              <p>Curadoria Intelbras, Hikvision e Control iD — o padrão ouro.</p>
-            </div>
+          <p className="seo-section-intro">A QTECH projeta e instala soluções de câmeras de segurança, controle de acesso, alarmes e infraestrutura de redes para residências, condomínios e empresas em São Paulo capital, com atendimento também no ABC.</p>          <div className="grid-3">
+            <Link className="pain-card" to="/servicos/instalacao-cameras-cftv-sao-paulo">
+              <h3>Câmeras e CFTV em São Paulo</h3>
+              <p>Projeto, instalação, gravação e acesso pelo celular com infraestrutura organizada.</p>
+            </Link>
+            <Link className="pain-card" to="/servicos/controle-acesso-facial-sao-paulo">
+              <h3>Controle de acesso e facial</h3>
+              <p>Facial, biometria e cartão para condomínios, empresas e áreas restritas.</p>
+            </Link>
+            <Link className="pain-card" to="/servicos/redes-wifi-profissional-sao-paulo">
+              <h3>Redes e Wi-Fi profissional</h3>
+              <p>Cabeamento, switches e Wi-Fi dimensionados para a operação e para a segurança.</p>
+            </Link>
           </div>
         </div>
       </section>

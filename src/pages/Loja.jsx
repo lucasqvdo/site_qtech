@@ -1,25 +1,40 @@
 // src/pages/Loja.jsx
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import CardProduto from '../components/CardProduto';
 import { tabelaProdutos } from '../data/produtos';
 import './Loja.css';
 import { trackEvent } from '../lib/conversion';
+import { categoriaCatalogo, filtrarProdutos } from '../lib/catalogo';
 
 function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
-  const [categoriaAtiva, setCategoriaAtiva] = useState('Todos');
-  const [marcaAtiva, setMarcaAtiva] = useState('Todas');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [busca, setBusca] = useState(searchParams.get('q') || '');
+  const [categoriaAtiva, setCategoriaAtiva] = useState(searchParams.get('categoria') || 'Todos');
+  const [marcaAtiva, setMarcaAtiva] = useState(searchParams.get('marca') || 'Todas');
   const [viewMode, setViewMode] = useState('grid'); 
   // Estado para controlar a exibição e o texto da notificação do carrinho
   const [notificacao, setNotificacao] = useState({ visivel: false, texto: '' });
 
-  const categorias = ['Todos', ...new Set(tabelaProdutos.map(p => p.categoria))];
+  const categorias = ['Todos', ...new Set(tabelaProdutos.map(p => categoriaCatalogo(p.categoria)))];
   const marcas = ['Todas', ...new Set(tabelaProdutos.filter(p => p.marca).map(p => p.marca))];
+  const produtosFiltrados = useMemo(
+    () => filtrarProdutos(tabelaProdutos, { busca, categoria: categoriaAtiva, marca: marcaAtiva }),
+    [busca, categoriaAtiva, marcaAtiva]
+  );
 
-  const produtosFiltrados = tabelaProdutos.filter(p => {
-    const matchCategoria = categoriaAtiva === 'Todos' || p.categoria === categoriaAtiva;
-    const matchMarca = marcaAtiva === 'Todas' || p.marca === marcaAtiva;
-    return matchCategoria && matchMarca;
-  });
+  useEffect(() => {
+    const params = {};
+    if (busca.trim()) params.q = busca.trim();
+    if (categoriaAtiva !== 'Todos') params.categoria = categoriaAtiva;
+    if (marcaAtiva !== 'Todas') params.marca = marcaAtiva;
+    setSearchParams(params, { replace: true });
+  }, [busca, categoriaAtiva, marcaAtiva, setSearchParams]);
+
+  const limparFiltros = () => {
+    setBusca(''); setCategoriaAtiva('Todos'); setMarcaAtiva('Todas');
+    trackEvent('catalog_filter', { filter_type: 'clear', filter_value: 'all' });
+  };
 
   // Função que intercepta o clique do card, adiciona ao app e exibe o alerta
   const handleAdicionarAoCarrinho = (produtoComQtd) => {
@@ -53,16 +68,20 @@ function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
           <div className="loja-hero-content">
             <span className="loja-badge">Catálogo Profissional</span>
             <h1>Soluções em <span>Tecnologia.</span></h1>
-            <p>Equipamentos de alta disponibilidade para projetos residenciais e corporativos.</p>
+            <p>Busque por nome, modelo, marca ou categoria. O orçamento considera equipamento, infraestrutura e instalação conforme o projeto.</p>
           </div>
         </div>
       </section>
 
       <div className="loja-container-trabalho container">
         <aside className="loja-sidebar">
+          <label className="catalogo-busca">
+            <span>Buscar no catálogo</span>
+            <input type="search" value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Ex.: facial, DS-K1T343, fechadura" autoComplete="off" />
+          </label>
           <div className="filtros-header">
             <h3>Filtros</h3>
-            <button className="btn-limpar-texto" onClick={() => { setCategoriaAtiva('Todos'); setMarcaAtiva('Todas'); trackEvent('catalog_filter', { filter_type: 'clear', filter_value: 'all' }); }}>
+            <button className="btn-limpar-texto" onClick={limparFiltros}>
               Limpar
             </button>
           </div>
@@ -120,7 +139,7 @@ function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
               <div className="loja-vazia">
                 <h3>Nenhum resultado encontrado.</h3>
                 <p>Não encontramos produtos para esta combinação de filtros.</p>
-                <button className="btn-limpar-filtros" onClick={() => { setCategoriaAtiva('Todos'); setMarcaAtiva('Todas'); trackEvent('catalog_filter', { filter_type: 'clear', filter_value: 'all' }); }}>Resetar Filtros</button>
+                <button className="btn-limpar-filtros" onClick={limparFiltros}>Resetar Filtros</button>
               </div>
             )}
           </div>

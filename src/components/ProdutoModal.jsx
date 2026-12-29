@@ -1,6 +1,7 @@
 // src/components/ProdutoModal.jsx
 import React, { useEffect, useRef, useState } from 'react';
 import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
+import { categoriaCatalogo } from '../lib/catalogo';
 import './ProdutoModal.css';
 
 function ProdutoModal({ produto, onClose, onAdicionar }) {
@@ -33,7 +34,7 @@ function ProdutoModal({ produto, onClose, onAdicionar }) {
 
           <div className="modal-info">
             <div className="modal-header-fixo">
-              <span className="modal-categoria-badge">{produto.categoria}</span>
+              <span className="modal-categoria-badge">{categoriaCatalogo(produto.categoria)}</span>
               <h2 id="produto-modal-titulo" className="modal-titulo">{produto.nome}</h2>
               <span className="modal-marca">Fabricante: <strong>{produto.marca}</strong></span>
             </div>
@@ -76,7 +77,7 @@ function ProdutoModal({ produto, onClose, onAdicionar }) {
               >
                 + Adicionar ao Orçamento
               </button>
-              <a className="btn-whatsapp-produto" href={whatsappUrl(`Olá, vim pelo catálogo da QTech e quero orçamento deste equipamento instalado: ${quantidade}x ${produto.nome}. Pode me ajudar?`)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'product_modal', service: produto.categoria })}>Pedir instalado no WhatsApp</a>
+              <a className="btn-whatsapp-produto" href={whatsappUrl(`Olá, vim pelo catálogo da QTech e quero orçamento deste equipamento instalado: ${quantidade}x ${produto.nome}. Pode me ajudar?`)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick({ placement: 'product_modal', service: categoriaCatalogo(produto.categoria) })}>Pedir instalado no WhatsApp</a>
             </div>
           </div>
         </div>
