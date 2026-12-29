@@ -906,3 +906,6 @@ a.pain-card:hover,a.pain-card:focus-visible{transform:translateY(-3px);box-shado
   .projeto-card,.avaliacao-card{padding:24px}
   .home-sections-skeleton{min-height:1400px}
 }
+
+.hero-publicos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0}
+.hero-publicos li{padding:7px 13px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(10,25,30,.35);color:#fff;font-weight:700;font-size:.92rem}

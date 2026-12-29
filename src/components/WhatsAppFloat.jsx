@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { whatsappUrl, trackWhatsAppClick } from '../lib/conversion';
 import './WhatsAppFloat.css';
@@ -12,9 +12,16 @@ const messages = {
 
 export default function WhatsAppFloat() {
   const { pathname } = useLocation();
+  const [compacto, setCompacto] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setCompacto(window.scrollY > 240);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
     <a
-      className="whatsapp-float"
+      className={`whatsapp-float${compacto ? ' is-compact' : ''}`}
       href={whatsappUrl(messages[pathname] || messages['/'])}
       target="_blank"
       rel="noopener noreferrer"

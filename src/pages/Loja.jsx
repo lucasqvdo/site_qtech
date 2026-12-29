@@ -12,7 +12,8 @@ function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
   const [busca, setBusca] = useState(searchParams.get('q') || '');
   const [categoriaAtiva, setCategoriaAtiva] = useState(searchParams.get('categoria') || 'Todos');
   const [marcaAtiva, setMarcaAtiva] = useState(searchParams.get('marca') || 'Todas');
-  const [viewMode, setViewMode] = useState('grid'); 
+  const [viewMode, setViewMode] = useState('grid');
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   // Estado para controlar a exibição e o texto da notificação do carrinho
   const [notificacao, setNotificacao] = useState({ visivel: false, texto: '' });
 
@@ -79,6 +80,15 @@ function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
             <span>Buscar no catálogo</span>
             <input type="search" value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Ex.: facial, DS-K1T343, fechadura" autoComplete="off" />
           </label>
+          <button
+            type="button" className="btn-toggle-filtros"
+            aria-expanded={filtrosAbertos} aria-controls="filtros-catalogo"
+            onClick={() => setFiltrosAbertos((v) => !v)}
+          >
+            {filtrosAbertos ? 'Ocultar filtros' : 'Filtrar por marca e categoria'}
+            {(categoriaAtiva !== 'Todos' || marcaAtiva !== 'Todas') ? ' • ativo' : ''}
+          </button>
+          <div id="filtros-catalogo" className={`filtros-recolhiveis${filtrosAbertos ? ' abertos' : ''}`}>
           <div className="filtros-header">
             <h3>Filtros</h3>
             <button className="btn-limpar-texto" onClick={limparFiltros}>
@@ -110,6 +120,7 @@ function Loja({ onAdicionar, onVerDetalhes, onAbrirCarrinho }) {
                 ))}
               </div>
             </div>
+          </div>
           </div>
         </aside>
 

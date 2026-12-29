@@ -111,3 +111,7 @@
   .carrinho-item{gap:12px}
   .item-controles{flex-wrap:wrap;gap:8px}
 }
+
+.carrinho-vazio-ajuda{max-width:280px;margin-top:8px;line-height:1.5}
+.btn-whatsapp-vazio{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;padding:14px 22px;border-radius:10px;background:#0f7a3d;color:#fff;font-weight:800;text-decoration:none}
+.carrinho-vazio .btn-continuar{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
