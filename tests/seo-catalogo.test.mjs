@@ -14,6 +14,10 @@ test('serviços SEO seguem ordem e mantêm páginas de São Paulo', () => {
     'Manutenção'
   ]);
   assert.ok(servicosSeo.every((s) => s.nome.includes('São Paulo')));
+  assert.ok(servicosSeo.every((s) => s.titulo.includes('São Paulo')));
+  assert.ok(servicosSeo.every((s) => s.slug.includes('sao-paulo')));
+  assert.ok(servicosSeo.every((s) => !s.tituloVisivel.includes('São Paulo')));
+  assert.ok(servicosSeo.every((s) => s.descricao.includes('São Paulo capital e ABC')));
   assert.equal(Object.keys(paginasSeo).length, 9);
 });
 

@@ -19,7 +19,7 @@ function Servicos() {
           {servicosSeo.map((servico) => (
             <article className="service-card" key={servico.slug}>
               <p className="service-order">{String(servico.ordem).padStart(2, '0')}</p>
-              <h2>{servico.nome}</h2>
+              <h2>{servico.tituloVisivel}</h2>
               <p>{servico.descricao}</p>
               <div className="service-card-actions">
                 <Link to={`/servicos/${servico.slug}`}>Ver como funciona</Link>

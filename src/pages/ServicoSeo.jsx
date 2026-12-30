@@ -21,7 +21,7 @@ export default function ServicoSeo() {
               <Link to="/">Início</Link><span aria-hidden="true">/</span><Link to="/servicos">Serviços</Link><span aria-hidden="true">/</span><span>{servico.curto}</span>
             </nav>
             <p className="service-seo-kicker">{AREA_ATENDIDA}</p>
-            <h1>{servico.nome}</h1>
+            <h1>{servico.tituloVisivel}</h1>
             <p className="service-seo-call">{servico.chamada}</p>
             <p>{servico.intro}</p>
             <div className="service-seo-actions">
